@@ -1,0 +1,224 @@
+name: VideoGrab
+
+options:
+  bundleIdPrefix: com.videograb
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+  # 关键：必须显式指定。
+  # XcodeGen 默认生成 xcode16_0 格式（objectVersion 77），而 GitHub runner 上
+  # 只有 Xcode 15.4，读不了会报 "cannot be opened because it is in a future
+  # Xcode project file format (77)"。上一轮就是踩了这个坑。
+  projectFormat: xcode15_3
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+    ENABLE_BITCODE: "NO"
+    CODE_SIGN_IDENTITY: ""
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGNING_ALLOWED: "NO"
+
+# FFmpeg 预编译静态库由 CI 下载到 vendor/FFmpeg（见 build.yml），
+# 通过 LIBRARY_SEARCH_PATHS + OTHER_LDFLAGS 手动挂链接。
+# （SPM 路线实测走不通：Xcode 15.4 的 SPM 不允许 revision 锁定的包再依赖其他包）
+targets:
+  VideoGrab:
+    type: application
+    platform: iOS
+    sources:
+      # Info.plist 由下面的 info.path 生成，不能当源码/资源扫进来
+      - path: app
+        excludes:
+          - "Info.plist"
+      - path: resources
+        buildPhase: resources
+    info:
+      path: app/Info.plist
+      properties:
+        CFBundleDisplayName: 幻影浏览器
+        CFBundleName: VideoGrab
+        CFBundleDevelopmentRegion: zh_CN
+        # 版本号必须引用 build setting —— 不写这两行的话 XcodeGen 会往 Info.plist 里
+        # 写死字面量 1.0 / 1，于是 CI 命令行传的 MARKETING_VERSION 完全不起作用
+        # （实测：传了 MARKETING_VERSION=1.0.44，包里还是 1.0）。
+        # 引用之后，CI 的 MARKETING_VERSION=1.0.$run_number 才会真的写进包里，
+        # App 里「设置 → 关于」显示的版本号就跟发布 tag 一致了。
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        # 后台保活：画中画（PiP）归在这条背景模式里。
+        # App 进后台时用 sample-buffer PiP 把下载进度画进小窗，
+        # 系统据此继续给运行时间 —— 这样锁屏/切走时下载和转码不会停。
+        UIBackgroundModes:
+          - audio
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        # 注意：这里**故意不开** UIFileSharingEnabled / LSSupportsOpeningDocumentsInPlace。
+        # 需求是视频留在程序内（Application Support 私有目录），由用户自己点
+        # 「存相册」或「存文件夹」决定要不要出去。开了这两个键，
+        # Documents 会被系统「文件」App 自动列出来，那就等于自动转出程序了。
+        # 用户主动导出走的是 UIDocumentPickerViewController(forExporting:)，不受影响。
+        #
+        # 存相册要的权限说明
+        NSPhotoLibraryAddUsageDescription: 用于把你下载并转好的视频保存到系统相册（只在你点「存相册」时写入）。
+        # ★★ v1.0.270：**读**相册要的权限说明 —— 导入视频时用「原始文件」而不是系统
+        #   转码后的兼容版（否则 15M 的原片会变成 88M+）。
+        #   ★ 这一行不是可选项：调 PHAsset 相关接口时没有它，iOS 会**直接终止进程**。
+        #   ★ 文案面向"用户受益"（DP 复核提醒：审核/用户视角），不写技术理由。
+        NSPhotoLibraryUsageDescription: 读取你选中的相册视频的原始文件，避免导入过程中画质损失、体积变大。
+        # 采集源的 m3u8 和分片常常是 http，放开 ATS（自用，不上架）
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+          NSAllowsLocalNetworking: true
+        # App 内会起一个 HTTP 服务：默认只绑 127.0.0.1，把本地 .ts 以 HLS 形式
+        # 提供给 AVPlayer（本地 ts / 本地 m3u8 都读不了，只能走 http）。
+        # 用户点「共享给电脑」时才改绑 0.0.0.0（同一 Wi-Fi 可见，带口令）。
+        NSLocalNetworkUsageDescription: 用于把手机里下载好的视频通过 Wi-Fi 提供给你自己的电脑浏览器下载（只有你点「共享给电脑」时才会开启，并带访问口令）。
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.videograb.app
+        TARGETED_DEVICE_FAMILY: "1,2"
+        # App 图标：app/Assets.xcassets/AppIcon.appiconset
+        # ★ 必须放「每个尺寸一张真图」的完整清单（20/29/40/60 的 @2x+@3x、
+        #   iPad 全套、1024 营销图），不要只放一张单尺寸 1024 交给 actool 派生。
+        #   实测：只放单尺寸 1024 时，打出来的包里只有 AppIcon60x60@2x.png，
+        #   缺 iPhone 用的 @3x(180x180)；而 Info.plist 里
+        #   CFBundleIconFiles = ["AppIcon60x60"]，系统在 @3x 设备上按这个名去找
+        #   @3x 那张，找不到就显示白块 —— 任务切换器卡片没图标就是这么来的。
+        #   清单由 _probe_tmp/make_appicon_set.py 生成；换图标后重跑那个脚本。
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # FFmpeg 静态库（设备切片 ios-arm64）。顺序有讲究：静态库是单趟
+        # 解析，被依赖的库要排在依赖者后面（fftools -> ... -> avutil 收尾）。
+        LIBRARY_SEARCH_PATHS:
+          - "$(PROJECT_DIR)/vendor/FFmpeg/fftools.xcframework/ios-arm64"
+          - "$(PROJECT_DIR)/vendor/FFmpeg/avdevice.xcframework/ios-arm64"
+          - "$(PROJECT_DIR)/vendor/FFmpeg/avfilter.xcframework/ios-arm64"
+          - "$(PROJECT_DIR)/vendor/FFmpeg/avformat.xcframework/ios-arm64"
+          - "$(PROJECT_DIR)/vendor/FFmpeg/avcodec.xcframework/ios-arm64"
+          - "$(PROJECT_DIR)/vendor/FFmpeg/swscale.xcframework/ios-arm64"
+          - "$(PROJECT_DIR)/vendor/FFmpeg/swresample.xcframework/ios-arm64"
+          - "$(PROJECT_DIR)/vendor/FFmpeg/avutil.xcframework/ios-arm64"
+          # ★ v1.0.247 磁力（BT）引擎 —— libtorrent 预编译静态库
+          #   （CI 从固定 tag `lt-prebuilt` 的 release 下下来解到这儿，见 build.yml）
+          - "$(PROJECT_DIR)/vendor/libtorrent/lib"
+        # ★ v1.0.247：自研桥接层的 C 头（app/VideoGrab-Bridging-Header.h 里 include 它）。
+        #   ★ 注意：Swift 侧**只碰得到这个纯 C 头**，碰不到 libtorrent / boost 的头 ——
+        #     所以**不用**给 boost 加头文件搜索路径（boost 头只在编 libtorrent 时才要用）。
+        HEADER_SEARCH_PATHS:
+          - "$(PROJECT_DIR)/vendor/ltbridge"
+        OTHER_LDFLAGS:
+          - "-lfftools"
+          - "-lavdevice"
+          - "-lavfilter"
+          - "-lavformat"
+          - "-lavcodec"
+          - "-lswscale"
+          - "-lswresample"
+          - "-lavutil"
+          - "-lz"
+          - "-lbz2"
+          - "-liconv"
+          - "-framework"
+          - "VideoToolbox"
+          - "-framework"
+          - "CoreMedia"
+          - "-framework"
+          - "AVFoundation"
+          - "-framework"
+          - "AudioToolbox"
+          - "-framework"
+          - "CoreVideo"
+          # ★ v1.0.247 磁力（BT）引擎：桥接层 + libtorrent 静态库。
+          #   · `-lc++` **必须加** —— 那个静态库里是 C++ 目标文件，而 Swift 的运行时**不含** libc++。
+          #   · SystemConfiguration / CoreFoundation 是 libtorrent 在 Apple 平台上
+          #     探测网络变化要用的（它自己的构建文件里就写着这两条）。
+          - "-lvideoGrabLT"
+          - "-lc++"
+          - "-framework"
+          - "SystemConfiguration"
+          - "-framework"
+          - "CoreFoundation"
+        # FFmpeg 转码用的 C 入口（app/Hook.m）经桥接头暴露给 Swift
+        SWIFT_OBJC_BRIDGING_HEADER: app/VideoGrab-Bridging-Header.h
+
+  # ★★ v1.0.152 离线回归集：只编译**纯逻辑**文件（M3U8 解析 + 锚点挑选），
+  #   不链 ffmpeg —— 那套静态库只有真机切片（ios-arm64），模拟器上链接不上。
+  #   所以这个测试目标能跑在 CI 的模拟器上，每次推送自动"做一遍题"。
+  VideoGrabTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: app/M3U8.swift
+      - path: app/PlaylistAnchor.swift
+      # ★ v1.0.158：压缩的档位账（纯计算）也进回归集 ——
+      #   "预估体积比原片还大"那个真机事故，就是这类错。
+      - path: app/CompressPlan.swift
+      # ★ v1.0.225：网页黑名单的域名判据（纯逻辑，只 import Foundation）——
+      #   "子域该命中 / 长得像的域名不该命中"这种，光看代码看不出对错，必须跑。
+      - path: app/BlockList.swift
+      # ★ v1.0.231：底部顺序的解析与重排（纯逻辑，只 import Foundation）——
+      #   "拖到谁头上就落在谁的位置""脏数据要收敛成完整顺序"这类，必须跑起来才算数。
+      - path: app/UILayout.swift
+      # ★ v1.0.233：用户脚本的 @match 匹配与油猴头部解析（纯逻辑，只 import Foundation）——
+      #   "*.a.com 该不该匹配 a.com""子域后缀会不会被 b.a.com.evil.cn 骗过去"这类，
+      #   光看代码看不出对错，必须跑。
+      - path: app/UserScript.swift
+      # ★ v1.0.236：按站点记的名单（纯逻辑，只 import Foundation）——
+      #   归一化 / 子域命中 / "跨站"判据这三件事，错一条的后果都是"该弹的不弹、不该弹的狂弹"，
+      #   或者"加 a.com 把 nota.com 也免了"。这种必须跑起来才算数。
+      - path: app/SiteRules.swift
+      # ★ v1.0.244：B站解析（纯逻辑，只 Foundation + CryptoKit）——
+      #   wbi 签名那几个数字是拿 JS 参考实现**对拍**出来的标准答案，
+      #   "中文怎么编码""!'()* 该不该滤"这类光看代码看不出对错，必须跑。
+      #   注意：这个文件必须保持自包含，import 了 UIKit 这里就编译不过。
+      - path: app/BiliParse.swift
+      # ★ v1.0.246：「粘贴链接」的文本识别（纯逻辑，只 Foundation）——
+      #   这一版就是被它坑的：**分享出去的链接永远带标题文案**，而且 **b23.tv 短链里
+      #   没有 BV 号**，老判据两条都过不了 → 用户实测"粘 B站 一律认不出"。
+      #   抠链接 + 认类型这两件事必须跑起来才算数，光看代码看不出对错（依赖 BiliParse，已在上面）。
+      - path: app/LinkText.swift
+      # ★ v1.0.257：抖音/小红书/快手的分享链接「直解」（纯逻辑，只 Foundation）——
+      #   三家机制的字段路径全部 PC 实测过（探针见 _probe_tmp/sv_probe*.py、文件头注释）；
+      #   "转义还原 / 长编号提取 / 三家页面怎么抠数据"这类，光看代码看不出对错，必须跑。
+      #   （它引用 LinkText；LinkText 引用 BiliParse —— 三个都在这份白名单里。）
+      - path: app/ShortVideoParse.swift
+      # ★ v1.0.247：磁力引擎返回的那段 JSON 的解析与判断（纯逻辑，只 Foundation）——
+      #   "默认该下哪些文件""扩展名算不算视频""大小怎么显示""元数据没到别显示空列表"
+      #   这几件事光看代码看不出对错，必须跑。★ 它**不能引用** DownloadJob（不在白名单里）。
+      - path: app/MagnetStatus.swift
+      - path: VideoGrabTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.luowenbin.videograb.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+# XcodeGen 不会自动生成 scheme（是 opt-in 的），必须显式声明，
+# 否则 xcodebuild -scheme 会找不到目标。
+schemes:
+  VideoGrab:
+    build:
+      targets:
+        VideoGrab: all
+    run:
+      config: Release
+    archive:
+      config: Release
+
+  # ★ v1.0.152：回归测试的 scheme —— CI 用它跑 xcodebuild test
+  VideoGrabTests:
+    build:
+      targets:
+        VideoGrabTests: all
+    test:
+      targets:
+        - VideoGrabTests

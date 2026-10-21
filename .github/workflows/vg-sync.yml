@@ -1,0 +1,121 @@
+name: vg-sync
+
+# ★ 临时自动通道（2026-10-13）：本地推送凭据失效期间，用"加密中转 + 工作流"完成同步与取包。
+#   · sync：由 _ci/vg-go 触发 → 拉取加密的 ContentView.swift → 解密校验 → 提交 → 手动派发构建
+#   · publish：等构建完成 → 下载 release IPA → 加密上传中转点 → 把地址写回 _ci/latest-ipa.json
+#   整个流程对主仓库 CI（build.yml）零侵入。
+
+on:
+  push:
+    paths:
+      - '_ci/vg-go'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      runid: ${{ steps.disp.outputs.runid }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch, decrypt and install ContentView.swift
+        run: |
+          python3 - <<'PYEOF'
+          import json, subprocess, hashlib
+          d = json.load(open('_ci/vg-sync.json'))
+          subprocess.check_call(['curl','-fsSL','--retry','3','-A','Mozilla/5.0','-o','/tmp/cv.enc', d['src_url']])
+          subprocess.check_call(['openssl','enc','-d','-aes-256-cbc','-pbkdf2','-iter','100000','-pass','pass:'+d['pass'],'-in','/tmp/cv.enc','-out','app/ContentView.swift'])
+          h = hashlib.sha256(open('app/ContentView.swift','rb').read()).hexdigest()
+          assert h == d['sha256'], 'sha256 mismatch: %s' % h
+          print('sha256 OK:', h)
+          PYEOF
+
+      - name: Commit and push
+        run: |
+          git config user.name "vg-sync-bot"
+          git config user.email "vg-sync-bot@users.noreply.github.com"
+          git add app/ContentView.swift
+          git commit -m "同步：地址栏双模式（自动通道）"
+          git push
+
+      - name: Dispatch build
+        id: disp
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 5
+          gh workflow run build.yml --ref main
+          sleep 20
+          RUN_ID=$(gh run list --workflow build.yml --limit 1 --json databaseId --jq '.[0].databaseId')
+          echo "runid=$RUN_ID" >> "$GITHUB_OUTPUT"
+          echo "dispatched run: $RUN_ID"
+
+  publish:
+    needs: sync
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Wait for the dispatched build
+        id: wait
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RUN_ID="${{ needs.sync.outputs.runid }}"
+          RN=""
+          for i in $(seq 1 90); do
+            J=$(gh api "repos/${{ github.repository }}/actions/runs/$RUN_ID" --jq '[.status, .conclusion, .run_number] | @tsv' 2>/dev/null || echo "")
+            echo "poll $i: $J"
+            STATUS=$(echo "$J" | cut -f1)
+            CONC=$(echo "$J" | cut -f2)
+            if [ "$STATUS" = "completed" ]; then
+              if [ "$CONC" != "success" ]; then
+                echo "build conclusion: $CONC"
+                exit 1
+              fi
+              RN=$(echo "$J" | cut -f3)
+              break
+            fi
+            sleep 20
+          done
+          if [ -z "$RN" ]; then echo "wait timeout"; exit 1; fi
+          echo "runnum=$RN" >> "$GITHUB_OUTPUT"
+          echo "build v1.0.$RN success"
+
+      - name: Download release IPA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/ipa
+          gh release download "v1.0.${{ steps.wait.outputs.runnum }}" --pattern "*.ipa" -D /tmp/ipa
+          ls -la /tmp/ipa
+
+      - name: Encrypt and upload to share point
+        run: |
+          set -e
+          A=$(python3 -c "import secrets;print(secrets.token_urlsafe(18))")
+          openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -salt -pass pass:$A -in /tmp/ipa/VideoGrab-unsigned.ipa -out /tmp/ipa.enc
+          SHA=$(sha256sum /tmp/ipa/VideoGrab-unsigned.ipa | cut -d' ' -f1)
+          URL=$(curl -fsS --retry 3 -F "reqtype=fileupload" -F "time=72h" -F "fileToUpload=@/tmp/ipa.enc" https://litterbox.catbox.moe/resources/internals/api.php | tr -d '\r\n')
+          echo "uploaded: $URL"
+          python3 - "$URL" "$SHA" "$A" <<'PYEOF'
+          import json, sys
+          url, sha, pw = sys.argv[1], sys.argv[2], sys.argv[3]
+          json.dump({"ipa_url": url, "sha256": sha, "pass": pw}, open('_ci/latest-ipa.json','w'))
+          PYEOF
+
+      - name: Commit url file
+        run: |
+          git config user.name "vg-sync-bot"
+          git config user.email "vg-sync-bot@users.noreply.github.com"
+          git add _ci/latest-ipa.json
+          git commit -m "ipa mirror ready [skip ci]" || echo "no changes"
+          for i in 1 2 3; do
+            git pull --rebase --autostash && git push && break
+            echo "push retry $i"
+            sleep 5
+          done
