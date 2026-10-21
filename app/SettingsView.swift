@@ -63,6 +63,11 @@ struct SettingsView: View {
                              "wifi", .teal) {
                         SettingsSharePage(downloads: downloads)
                     }
+                    // ★ 2026-10-21：APP 图标（默认 + 20 个备用，点进去点一下即换）
+                    navEntry("APP图标", "",
+                             "square.grid.2x2.fill", .pink) {
+                        SettingsAppIconPage()
+                    }
                 }
 
                 Section {
