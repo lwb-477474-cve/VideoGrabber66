@@ -1,0 +1,101 @@
+=== xcodebuild ===
+Xcode 15.4
+Build version 15F31d
+=== swift ===
+swift-driver version: 1.90.11.1 Apple Swift version 5.10 (swiftlang-5.10.0.13 clang-1500.3.9.4)
+Target: arm64-apple-macosx14.0
+=== install xcodegen ===
+[32m==>[0m [1mDownloading bottle manifests[0m
+✔︎ Bottle Manifest xcodegen (2.46.0)
+[34m==>[0m [1mWould install 1 formula:[0m
+xcodegen
+[32m==>[0m [1mFetching downloads for: [32mxcodegen[39m[0m
+✔︎ Bottle xcodegen (2.46.0)
+[34m==>[0m [1mPouring xcodegen--2.46.0.arm64_sonoma.bottle.1.tar.gz[0m
+🍺  /opt/homebrew/Cellar/xcodegen/2.46.0: 38 files, 7.6MB
+=== download ffmpeg libs ===
+-- avcodec
+-- avutil
+-- avformat
+-- avfilter
+-- avdevice
+-- swscale
+-- swresample
+-- fftools
+.
+./avformat.xcframework
+./avformat.xcframework/ios-arm64_x86_64-simulator
+./avformat.xcframework/ios-arm64
+./fftools.xcframework
+./fftools.xcframework/ios-arm64_x86_64-simulator
+./fftools.xcframework/ios-arm64
+./avdevice.xcframework
+./avdevice.xcframework/ios-arm64_x86_64-simulator
+./avdevice.xcframework/ios-arm64
+./swresample.xcframework
+./swresample.xcframework/ios-arm64_x86_64-simulator
+./swresample.xcframework/ios-arm64
+./avfilter.xcframework
+./avfilter.xcframework/ios-arm64_x86_64-simulator
+./avfilter.xcframework/ios-arm64
+./avutil.xcframework
+./avutil.xcframework/ios-arm64_x86_64-simulator
+./avutil.xcframework/ios-arm64
+./swscale.xcframework
+./swscale.xcframework/ios-arm64_x86_64-simulator
+./swscale.xcframework/ios-arm64
+./avcodec.xcframework
+./avcodec.xcframework/ios-arm64_x86_64-simulator
+./avcodec.xcframework/ios-arm64
+
+=== (中间省略) ===
+
+=== xcodebuild ===
+Xcode 15.4
+Build version 15F31d
+=== swift ===
+swift-driver version: 1.90.11.1 Apple Swift version 5.10 (swiftlang-5.10.0.13 clang-1500.3.9.4)
+Target: arm64-apple-macosx14.0
+=== install xcodegen ===
+[32m==>[0m [1mDownloading bottle manifests[0m
+✔︎ Bottle Manifest xcodegen (2.46.0)
+[34m==>[0m [1mWould install 1 formula:[0m
+xcodegen
+[32m==>[0m [1mFetching downloads for: [32mxcodegen[39m[0m
+✔︎ Bottle xcodegen (2.46.0)
+[34m==>[0m [1mPouring xcodegen--2.46.0.arm64_sonoma.bottle.1.tar.gz[0m
+🍺  /opt/homebrew/Cellar/xcodegen/2.46.0: 38 files, 7.6MB
+=== download ffmpeg libs ===
+-- avcodec
+-- avutil
+-- avformat
+-- avfilter
+-- avdevice
+-- swscale
+-- swresample
+-- fftools
+.
+./avformat.xcframework
+./avformat.xcframework/ios-arm64_x86_64-simulator
+./avformat.xcframework/ios-arm64
+./fftools.xcframework
+./fftools.xcframework/ios-arm64_x86_64-simulator
+./fftools.xcframework/ios-arm64
+./avdevice.xcframework
+./avdevice.xcframework/ios-arm64_x86_64-simulator
+./avdevice.xcframework/ios-arm64
+./swresample.xcframework
+./swresample.xcframework/ios-arm64_x86_64-simulator
+./swresample.xcframework/ios-arm64
+./avfilter.xcframework
+./avfilter.xcframework/ios-arm64_x86_64-simulator
+./avfilter.xcframework/ios-arm64
+./avutil.xcframework
+./avutil.xcframework/ios-arm64_x86_64-simulator
+./avutil.xcframework/ios-arm64
+./swscale.xcframework
+./swscale.xcframework/ios-arm64_x86_64-simulator
+./swscale.xcframework/ios-arm64
+./avcodec.xcframework
+./avcodec.xcframework/ios-arm64_x86_64-simulator
+./avcodec.xcframework/ios-arm64
