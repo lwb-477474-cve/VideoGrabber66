@@ -123,6 +123,10 @@ jobs:
           #     动一次就断一次连续性。
           V=$((271 + ${{ github.run_number }}))
           echo "version: 1.0.$V"
+          # ★ 把算好的版本号导出给后面的步骤（release 的 tag 名要读它）。
+          #   ★ tag 名那边**不能**写成"数字 + 属性"的表达式（run #4 就是 0 秒失败、没有 check-run）；
+          #     统一走 $GITHUB_ENV 传值最稳。
+          echo "V=$V" >> "$GITHUB_ENV"
           # 用 tee 而不是 >> —— 这样编译错误会同时出现在 Actions 日志里，
           # 不必绕道去读回传的 _ci/build.log。上一轮就是被这个坑了一下。
           xcodebuild \
@@ -233,10 +237,10 @@ jobs:
         if: steps.build.outcome == 'success'
         uses: softprops/action-gh-release@v2
         with:
-          # ★ tag 名必须跟包内版本号用**同一套算法**（都 = 271 + run 号）。
-          #   之前这里直接写 run 号 → 包内是 1.0.277，release 却叫 v1.0.3，对不上。
-          tag_name: v1.0.${{ 271 + github.run_number }}
-          name: 视频抓取 v1.0.${{ 271 + github.run_number }}
+          # ★ tag 名必须跟包内版本号**完全一致**：V 已经在 Build 那步算好、写进了 $GITHUB_ENV，
+          #   这里直接读 env.V —— 不再重新算一遍，就不会出现"tag 叫 v1.0.3、包内 1.0.277"这种错位。
+          tag_name: v1.0.${{ env.V }}
+          name: 视频抓取 v1.0.${{ env.V }}
           body: |
             未签名 IPA。用 TrollStore 安装。
             装完打开 App，用它自带的浏览器打开视频页，长按视频即可嗅探下载。
