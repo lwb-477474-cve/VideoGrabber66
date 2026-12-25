@@ -37,8 +37,8 @@ project.yml     XcodeGen 工程描述
 
 ## 构建
 
-推 `main` 自动触发 `build.yml`（macos-14，约 15–40 分钟），或在 Actions 页面手动 `workflow_dispatch`。
-产物：未签名 IPA + `_ci/` 下的构建日志。
+推 `main` 自动触发 `build.yml`（macos-15，实测约 3–10 分钟），或在 Actions 页面手动 `workflow_dispatch`。
+产物：未签名 IPA + `_ci/` 下的构建日志。`.github/**` 单独改动不会触发构建（paths-ignore）。
 
 ## 说明
 

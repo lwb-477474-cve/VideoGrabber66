@@ -1,8 +1,0 @@
-name: ping3
-on: workflow_dispatch
-jobs:
-  mac:
-    runs-on: macos-15
-    timeout-minutes: 90
-    steps:
-      - run: sw_vers
