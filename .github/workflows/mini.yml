@@ -1,0 +1,16 @@
+name: mini
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 90
+    env:
+      LT_VERSION: v2.0.10
+      BOOST_VERSION: 1.84.0
+      BOOST_DIRNAME: boost_1_84_0
+      IOS_MIN: '15.0'
+      REL_TAG: lt-prebuilt
+    steps:
+      - run: echo hi
