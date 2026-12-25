@@ -31,9 +31,9 @@ permissions:
 
 jobs:
   build:
-    # ★ 2026-12-25：macos-14 已被 GitHub 下线（实测 job 秒 cancelled、runner_id=0），
-    #   改回 macos-latest（实测可用）。
-    runs-on: macos-latest
+    # ★ 2026-12-25：macos-14 已被 GitHub 下线（实测 job 秒 cancelled、runner_id=0）；
+    #   macos-latest 也一直排不上队（实测卡 queued 十几分钟）→ 用实测立刻能跑的 macos-15。
+    runs-on: macos-15
     timeout-minutes: 90
 
     env:
