@@ -85,12 +85,10 @@ struct PlayerSheet: View {
     @State private var sawSystemGone = false
     /// 正在滑动（拖进度条 / 左右滑动调进度都算）
     @State private var dragActive = false
-    /// ★ 正在用我们自己补的「左右滑调进度」手势。
+    /// ★ v1.0.276：正在用我们自己补的「左右滑调进度」手势。
     ///   跟 dragActive 分开：TouchObserver 的 onDragEnded 可能比手势结束更早到，
     ///   只靠 dragActive 会把两颗按钮提前放出来。
     @State private var scrubbing = false
-    /// ★ 滑动调进度时屏幕中央那块时间 HUD（每帧只刷新它，不重算整个 PlayerSheet）
-    @StateObject private var scrubHud = ScrubHudModel()
     /// 兜底模式（完全读不到系统控制条）下我们自己算的显隐
     @State private var fallbackOn = false
 
@@ -279,23 +277,14 @@ struct PlayerSheet: View {
                      onDragEnded: { dragEnded() },
                      onSystemControls: { systemControls($0) },
                      onSwipeDown: { dismiss() },
-                     onScrubBegan: { t in
+                     onScrubBegan: {
                          scrubbing = true
                          dragBegan()
-                         scrubHud.begin(at: t)
-                     },
-                     onScrubChanged: { t in
-                         scrubHud.update(to: t)
                      },
                      onScrubEnded: {
                          scrubbing = false
                          dragEnded()
-                         scrubHud.end()
                      })
-                .ignoresSafeArea()
-
-            // ★ 左右滑动调进度时的时间 HUD（屏幕中央）
-            ScrubHUDView(model: scrubHud)
                 .ignoresSafeArea()
 
             if box.loading && box.error == nil {
@@ -380,6 +369,9 @@ struct PlayerSheet: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                // ★ v1.0.278：命中开关只挂在按钮自己身上 —— 原先挂在整屏 GeometryReader 上，
+                //   控制条显示期间（shownAlpha>0.5）那一整屏都可能截走触摸，滑动手势在部分区域失效。
+                .allowsHitTesting(shownAlpha > 0.5)
                 // 横屏：左上角、小窗图标右边（跟它同间距、同一水平线）
                 //   ★ 减去窗口左侧的安全区宽度 → 换算成【屏幕坐标】（系统图标就是这个基准）
                 // 竖屏：右下角、跟系统的「隔空播放」同一行（用户说 OK，没动）
@@ -390,8 +382,6 @@ struct PlayerSheet: View {
             }
             // 透明度直接跟着系统控制条走（0~1 连续值）→ 连淡入淡出的节奏都一致
             .opacity(shownAlpha)
-            // 半透明状态不给点（避免"看得见一点但点不动"的错觉）
-            .allowsHitTesting(shownAlpha > 0.5)
             // 兜底模式下自己补一个短渐变（节奏跟系统那套接近）；
             // ★ 镜像模式必须传 nil —— 数值本来就是一帧帧从系统搬来的，再加动画等于慢两拍
             .animation(mirrorSystem ? nil : .easeOut(duration: 0.25), value: shownAlpha)
@@ -431,7 +421,6 @@ struct PlayerSheet: View {
         .onDisappear {
             hideTask?.cancel()
             orientationRetry?.cancel()
-            scrubHud.cancel()
             box.stop()
             ScreenOrientation.portrait()      // 退出播放器回竖屏，别把界面留在横着
             AppAudio.release()
@@ -981,9 +970,8 @@ private struct PlayerVC: UIViewControllerRepresentable {
     /// ★ v1.0.127：手指明显往下划 → 关掉播放页
     let onSwipeDown: () -> Void
     /// ★ v1.0.276：左右滑动调进度（iOS 17 起系统播放器删了这条手势 → 我们照 iOS 16 的样子补回来）
-    /// 开始滑（给起点秒数）/ 滑到哪儿（给目标秒数）/ 结束（含惯性走完）
-    let onScrubBegan: (Double) -> Void
-    let onScrubChanged: (Double) -> Void
+    /// 开始滑 / 结束（含惯性走完）。★ v1.0.278：删了时间 HUD，所以不再需要"滑到哪"的回调。
+    let onScrubBegan: () -> Void
     let onScrubEnded: () -> Void
 
     final class Coord: NSObject, AVPlayerViewControllerDelegate, UIGestureRecognizerDelegate {
@@ -994,8 +982,7 @@ private struct PlayerVC: UIViewControllerRepresentable {
         var onDragEnded: () -> Void = {}
         var onSystemControls: (CGFloat) -> Void = { _ in }
         var onSwipeDown: () -> Void = {}
-        var onScrubBegan: (Double) -> Void = { _ in }
-        var onScrubChanged: (Double) -> Void = { _ in }
+        var onScrubBegan: () -> Void = {}
         var onScrubEnded: () -> Void = {}
 
         /// 当前的播放器（updateUIViewController 里同步；手势里要拿时长 / 当前时间）
@@ -1004,15 +991,24 @@ private struct PlayerVC: UIViewControllerRepresentable {
         weak var scrubPan: UIPanGestureRecognizer?
         /// 正在滑（含惯性阶段）
         private var scrubActive = false
+        /// 这次触摸序列被判定为"不是调进度"（竖着划 / 落在系统时间轴上）→ 整段忽略
+        private var scrubIgnored = false
         /// 这次拖动开始时是不是在播 —— 松手后要恢复
         private var scrubWasPlaying = false
         /// 这次拖动开始时的秒数（位移相对它换算）
         private var scrubStart: Double = 0
         /// 当前目标秒数（惯性阶段从这里继续推进）
         private var scrubTarget: Double = 0
-        /// 惯性（松手后的减速滑行）
-        private var inertiaTask: Task<Void, Never>?
-        /// 系统控制条当前不透明度（0~1）—— 控制条显示时底部区域要让给系统时间轴
+        /// ★ v1.0.278：seek 合并 —— 同一时刻只让一个 seek 在路上，新目标存着等回调回来再补发。
+        ///   原来每个触摸回调都直接精确 seek，一秒几十个把 AVPlayer 堵死 → 画面跟手发涩。
+        private var seekInFlight = false
+        private var lastSeekRequest: Double = -1
+        /// 惯性（松手后的减速滑行）—— CADisplayLink 跟着屏幕刷新走，比 Task.sleep 稳
+        private var displayLink: CADisplayLink?
+        private var inertiaVelocity: Double = 0
+        private var inertiaDuration: Double = 0
+        private var lastTick: CFTimeInterval = 0
+        /// 系统控制条当前不透明度（0~1）—— 只有它显示时，底部时间轴才需要让给系统
         private var controlsAlpha: CGFloat = 0
 
         /// 只在"刚越过拖动阈值"那一下报一次
@@ -1081,56 +1077,48 @@ private struct PlayerVC: UIViewControllerRepresentable {
             true
         }
 
-        // ══ ★ v1.0.276：左右滑动调进度（照 iOS 16 系统播放器的手势补的）══
+        // ══ ★ v1.0.276：左右滑动调进度（照 iOS 16 系统播放器的手势补的；v1.0.278 按实机反馈重做）══
         //
         // 事实：iOS 16 的 AVPlayerViewController 自带「任意位置左右滑 → 画面实时跟着手指走，
         // 松手带惯性」；iOS 17 起 Apple 把这条手势删了（用户在 iOS 26 上实测没有）。
         // 系统那条已经不在，只能自己挂一条 UIPanGestureRecognizer —— 行为照 iOS 16 做：
-        //   · 任意位置（控制条显示/隐藏都行）横向滑 → 画面/时间实时跟着手指走
+        //   · 任意位置横向滑 → 画面实时跟着手指走（暂停 → 合并式精确 seek → 恢复原播放状态）
         //   · 向右 = 快进，向左 = 快退；整屏宽 = 90 秒（横竖屏按屏宽比例，手感一致）
         //   · 松手后带惯性继续滑一段再停（参数见 ScrubMath）
-        //   · 滑的时候屏幕上显示时间 HUD（ScrubHUDView）
-        // 不能抢的地方（交给系统）：
-        //   · 底部控制条 / 时间轴那一带（控制条显示时）
-        //   · 触摸点落在系统控件上（按钮、进度条）
-        //   · 竖着划（那是 TouchObserver 的「下滑关闭」）
-        //   · 双指（留给系统捏合）
+        //   · 不显示时间 HUD（v1.0.277 实测反馈：不要屏幕中间那个时间框）
+        //
+        // ★ v1.0.278 修的三处实机反馈：
+        //   ① "要多滑两下才生效 / 有些区域没效果"：
+        //      旧版把方向判据（|dx|≥|dy|×1.2 且 |dx|>6）和"底部 130pt 一律让给系统"
+        //      全塞在 gestureRecognizerShouldBegin 里 —— 调起那一刻 translation 可能还没填，
+        //      一判不过整条手势就作废（得再滑一次）；底部那一大条更是永远划不动。
+        //      现在：shouldBegin 不再卡方向/位置，只在"确实开始了"的 .began 里看 ——
+        //      方向不横就整段忽略（竖划留给下滑关闭），位置只用**真正的时间轴**那一小块来判断。
+        //   ② "交互不流畅"：
+        //      旧版每个触摸回调都直接 seek（一秒几十个精确 seek 堵死 AVPlayer），
+        //      现在同一时刻只让一个 seek 在路上，新目标合并到下一次；惯性改用 CADisplayLink
+        //      跟屏幕刷新，不再用 Task.sleep 漂。
+        //   ③ 屏幕上的时间 HUD 整块删掉（ScrubHUD.swift 已删）。
 
-        /// 手势要不要开始 —— 这里把「什么算左右滑」的边界全部定死。
+        /// 手势要不要开始 —— 只挡两种情况：不是我们这条 pan；播放器/时长还没准备好。
+        /// （方向、落点都在 handleScrubPan 的 .began 里判，避免"还没填 translation 就判死"。）
         func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
             guard let pan = g as? UIPanGestureRecognizer, pan === scrubPan else { return true }
-            guard let v = pan.view, let p = player else { return false }
+            guard let p = player else { return false }
             let dur = p.currentItem?.duration.seconds ?? 0
-            guard dur.isFinite, dur > 1 else { return false }        // 直播/时长未知不接
-            guard pan.numberOfTouches <= 1 else { return false }     // 双指留给系统
-            let tr = pan.translation(in: v)
-            guard abs(tr.x) >= abs(tr.y) * 1.2, abs(tr.x) > 6 else { return false }
-            let loc = pan.location(in: v)
-            if isOnSystemControl(loc, in: v) { return false }
-            let wide = v.bounds.width > v.bounds.height
-            if controlsAlpha > 0.05, loc.y > v.bounds.height - (wide ? 80 : 130) {
-                return false                                         // 底部时间轴 → 交回系统
-            }
-            return true
+            return dur.isFinite && dur > 1          // 直播/时长未知不接
         }
 
-        /// 触摸点是不是落在系统控件（按钮 / 进度条）上。
-        /// 从 hitTest 命中的视图往上找类名；只在命中层是「控件那一小条」时才算 ——
-        /// 有些系统容器是全屏的，不能只凭类名带 Controls 就判（否则全屏都滑不动）。
-        private func isOnSystemControl(_ point: CGPoint, in root: UIView) -> Bool {
-            guard let hit = root.hitTest(point, with: nil) else { return false }
-            var cur: UIView? = hit
-            var depth = 0
-            while let u = cur, depth < 10 {
-                let name = String(describing: type(of: u))
-                if name.contains("Controls") || name.contains("Transport")
-                    || name.contains("Scrubber") || name.contains("Slider") {
-                    if u.bounds.height < root.bounds.height * 0.6 { return true }
-                }
-                cur = u.superview
-                depth += 1
+        /// 找系统时间轴（进度条）那一块 —— 只排除它本身，不再一刀切排除整个底部。
+        /// 类名里带 Slider / Scrubber 的那一层；找不到返回 nil。
+        private func findTimelineView(_ v: UIView, _ depth: Int) -> UIView? {
+            if depth > 12 { return nil }
+            let name = String(describing: type(of: v))
+            if name.contains("Slider") || name.contains("Scrubber") { return v }
+            for sub in v.subviews {
+                if let f = findTimelineView(sub, depth + 1) { return f }
             }
-            return false
+            return nil
         }
 
         @objc func handleScrubPan(_ g: UIPanGestureRecognizer) {
@@ -1139,11 +1127,30 @@ private struct PlayerVC: UIViewControllerRepresentable {
             guard dur.isFinite, dur > 1 else { return }
             switch g.state {
             case .began:
-                // 惯性还在滑的时候又按下去 → 从惯性当前的位置接着划，别用 player.currentTime
-                //（它可能还落后于最后一次 seek 的目标，链式快滑会往回跳一小段）
-                let wasInertia = (inertiaTask != nil)
-                inertiaTask?.cancel()
-                inertiaTask = nil
+                scrubIgnored = false
+                // ① 方向：竖着划的不算调进度（留给 TouchObserver 的下滑关闭）。
+                //    允许一点斜：|dx| 超过 |dy| 的 0.8 倍就认。
+                let tr = g.translation(in: v)
+                if abs(tr.x) < abs(tr.y) * 0.8 {
+                    scrubIgnored = true
+                    return
+                }
+                // ② 落点：只有落在系统时间轴那一块上才让给系统（控制条显示时才有意义）。
+                if controlsAlpha > 0.05 {
+                    let loc = g.location(in: v)
+                    if let tl = findTimelineView(v, 0) {
+                        let frame = tl.convert(tl.bounds, to: v).insetBy(dx: -8, dy: -12)
+                        if frame.contains(loc) { scrubIgnored = true; return }
+                    } else {
+                        // 找不到具体时间轴时的保守兜底：只排除最底下一窄条
+                        let wide = v.bounds.width > v.bounds.height
+                        if loc.y > v.bounds.height - (wide ? 56 : 76) { scrubIgnored = true; return }
+                    }
+                }
+                // 惯性还在滑的时候又按下去 → 从惯性当前的位置接着划（别用 player.currentTime，
+                // 它可能还落后于最后一次 seek 的目标，链式快滑会往回跳一小段）
+                let wasInertia = (displayLink != nil)
+                stopInertia()
                 let now = p.currentTime().seconds
                 let base: Double
                 if wasInertia {
@@ -1153,22 +1160,22 @@ private struct PlayerVC: UIViewControllerRepresentable {
                 }
                 scrubTarget = ScrubMath.clamped(base, duration: dur)
                 scrubStart = scrubTarget
+                lastSeekRequest = scrubTarget
                 scrubWasPlaying = (p.timeControlStatus == .playing) || p.rate > 0
                 if p.timeControlStatus == .playing { p.pause() }
                 scrubActive = true
-                onScrubBegan(scrubTarget)
+                onScrubBegan()
 
             case .changed:
-                guard scrubActive else { return }
+                guard scrubActive, !scrubIgnored else { return }
                 let dx = Double(g.translation(in: v).x)
                 let t = ScrubMath.target(start: scrubStart, translation: dx,
                                          width: Double(v.bounds.width), duration: dur)
                 scrubTarget = t
-                seek(to: t)
-                onScrubChanged(t)
+                pumpSeek()
 
             case .ended:
-                guard scrubActive else { return }
+                guard scrubActive, !scrubIgnored else { scrubIgnored = false; return }
                 scrubActive = false
                 let velocity = Double(g.velocity(in: v).x)
                     * ScrubMath.secondsPerPoint(width: Double(v.bounds.width))
@@ -1179,7 +1186,7 @@ private struct PlayerVC: UIViewControllerRepresentable {
                 }
 
             case .cancelled, .failed:
-                guard scrubActive else { return }
+                guard scrubActive, !scrubIgnored else { scrubIgnored = false; return }
                 scrubActive = false
                 finishScrub()
 
@@ -1188,52 +1195,77 @@ private struct PlayerVC: UIViewControllerRepresentable {
             }
         }
 
-        /// 精确 seek（容差 0）—— 拖动时画面要逐帧跟上手指，跟 iOS 16 一样 "in sync with your motion"
-        private func seek(to t: Double) {
-            player?.seek(to: CMTime(seconds: t, preferredTimescale: 600),
-                         toleranceBefore: .zero, toleranceAfter: .zero)
-        }
+        // MARK: - 合并式 seek（拖动 / 惯性 共用）
 
-        /// 松手后的惯性：按松手速度继续滑，按 ScrubMath 的曲线减速到停（或顶到边界）。
-        private func startInertia(velocity: Double, duration: Double) {
-            inertiaTask?.cancel()
-            let target = self
-            inertiaTask = Task { @MainActor in
-                var v = velocity
-                var last = CACurrentMediaTime()
-                while !Task.isCancelled {
-                    try? await Task.sleep(nanoseconds: 16_000_000)
-                    if Task.isCancelled { return }
-                    let now = CACurrentMediaTime()
-                    let dt = min(max(now - last, 0.001), 0.05)
-                    last = now
-                    let step = ScrubMath.inertiaStep(target: target.scrubTarget, velocity: v,
-                                                     dt: dt, duration: duration)
-                    v = step.velocity
-                    if step.target != target.scrubTarget {
-                        target.scrubTarget = step.target
-                        target.seek(to: step.target)
-                        target.onScrubChanged(step.target)
+        /// 把 scrubTarget 推给 AVPlayer：同一时刻只让一个 seek 在路上。
+        /// 新目标先记在 scrubTarget 里，等上一个 seek 的回调回来再补发（最多丢中间帧，绝不排队堵死）。
+        private func pumpSeek() {
+            guard !seekInFlight, let p = player else { return }
+            if abs(scrubTarget - lastSeekRequest) < 0.0005 { return }
+            let target = scrubTarget
+            lastSeekRequest = target
+            seekInFlight = true
+            let cm = CMTime(seconds: target, preferredTimescale: 600)
+            p.seek(to: cm, toleranceBefore: .zero, toleranceAfter: .zero) { [weak self] _ in
+                DispatchQueue.main.async {
+                    guard let self else { return }
+                    self.seekInFlight = false
+                    if abs(self.scrubTarget - self.lastSeekRequest) > 0.0005 {
+                        self.pumpSeek()
                     }
-                    if ScrubMath.shouldStop(velocity: v) { break }
                 }
-                guard !Task.isCancelled else { return }
-                target.finishScrub()
             }
         }
 
+        // MARK: - 松手惯性（CADisplayLink）
+
+        /// 松手后的惯性：按松手速度继续滑，按 ScrubMath 的曲线减速到停（或顶到边界）。
+        private func startInertia(velocity: Double, duration: Double) {
+            stopInertia()
+            inertiaVelocity = velocity
+            inertiaDuration = duration
+            lastTick = 0
+            let link = CADisplayLink(target: self, selector: #selector(onInertiaTick(_:)))
+            link.add(to: .main, forMode: .common)
+            displayLink = link
+        }
+
+        @objc private func onInertiaTick(_ link: CADisplayLink) {
+            if lastTick == 0 { lastTick = link.timestamp; return }
+            let dt = min(max(link.timestamp - lastTick, 0.001), 0.05)
+            lastTick = link.timestamp
+            let step = ScrubMath.inertiaStep(target: scrubTarget, velocity: inertiaVelocity,
+                                             dt: dt, duration: inertiaDuration)
+            inertiaVelocity = step.velocity
+            if step.target != scrubTarget {
+                scrubTarget = step.target
+                pumpSeek()
+            }
+            if ScrubMath.shouldStop(velocity: inertiaVelocity) {
+                stopInertia()
+                finishScrub()
+            }
+        }
+
+        private func stopInertia() {
+            displayLink?.invalidate()
+            displayLink = nil
+            lastTick = 0
+        }
+
         private func finishScrub() {
-            inertiaTask = nil
+            pumpSeek()                 // 把最后落点补上（如果还差一点没发）
             if scrubWasPlaying { player?.play() }
             scrubWasPlaying = false
+            scrubActive = false
             onScrubEnded()
         }
 
         /// 视图拆掉时收尾（惯性任务别留着）
         func cancelScrub() {
-            inertiaTask?.cancel()
-            inertiaTask = nil
+            stopInertia()
             scrubActive = false
+            scrubIgnored = false
         }
         /// 退出全屏时不问原因，直接关播放器 —— 用户点这个 ✕ 就是想退出
         func playerViewController(
@@ -1267,7 +1299,7 @@ private struct PlayerVC: UIViewControllerRepresentable {
         //   **只在 iOS 17+ 挂** —— iOS 16 的系统播放器自带这条手势（用户实测过能用），
         //   两边都挂会同时 seek 打架；iOS 17 起 Apple 把它删了，才需要我们自己补。
         //   cancelsTouchesInView = false：它识别时别把触摸从系统控件手里掐掉
-        //   （真落在控件上的情况在 gestureRecognizerShouldBegin 里已经让开了；
+        //   （真落在时间轴上的情况在 handleScrubPan 的 .began 里已经让开了；
         //    这里再加一道保险，避免误伤）。
         if #available(iOS 17.0, *) {
             let scrub = UIPanGestureRecognizer(target: context.coordinator,
@@ -1302,7 +1334,6 @@ private struct PlayerVC: UIViewControllerRepresentable {
         context.coordinator.onSystemControls = onSystemControls
         context.coordinator.onSwipeDown = onSwipeDown
         context.coordinator.onScrubBegan = onScrubBegan
-        context.coordinator.onScrubChanged = onScrubChanged
         context.coordinator.onScrubEnded = onScrubEnded
         // 只在真的换了播放器时才替换，绝不无条件重建
         context.coordinator.player = player
