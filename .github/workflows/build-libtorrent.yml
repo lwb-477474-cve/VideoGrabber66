@@ -31,7 +31,9 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-14
+    # ★ 2026-12-25：macos-14 已被 GitHub 下线（实测 job 秒 cancelled、runner_id=0），
+    #   改回 macos-latest（实测可用）。
+    runs-on: macos-latest
     timeout-minutes: 90
 
     env:
