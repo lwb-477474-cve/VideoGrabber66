@@ -1263,19 +1263,23 @@ private struct PlayerVC: UIViewControllerRepresentable {
         touch.delegate = context.coordinator
         vc.view.addGestureRecognizer(touch)
 
-        // ★ v1.0.276：左右滑动调进度（iOS 17 起系统播放器删了这条手势，照 iOS 16 补一条）。
+        // ★ v1.0.276：左右滑动调进度。
+        //   **只在 iOS 17+ 挂** —— iOS 16 的系统播放器自带这条手势（用户实测过能用），
+        //   两边都挂会同时 seek 打架；iOS 17 起 Apple 把它删了，才需要我们自己补。
         //   cancelsTouchesInView = false：它识别时别把触摸从系统控件手里掐掉
         //   （真落在控件上的情况在 gestureRecognizerShouldBegin 里已经让开了；
         //    这里再加一道保险，避免误伤）。
-        let scrub = UIPanGestureRecognizer(target: context.coordinator,
-                                           action: #selector(Coord.handleScrubPan(_:)))
-        scrub.delegate = context.coordinator
-        scrub.maximumNumberOfTouches = 1
-        scrub.cancelsTouchesInView = false
-        scrub.delaysTouchesBegan = false
-        scrub.delaysTouchesEnded = false
-        vc.view.addGestureRecognizer(scrub)
-        context.coordinator.scrubPan = scrub
+        if #available(iOS 17.0, *) {
+            let scrub = UIPanGestureRecognizer(target: context.coordinator,
+                                               action: #selector(Coord.handleScrubPan(_:)))
+            scrub.delegate = context.coordinator
+            scrub.maximumNumberOfTouches = 1
+            scrub.cancelsTouchesInView = false
+            scrub.delaysTouchesBegan = false
+            scrub.delaysTouchesEnded = false
+            vc.view.addGestureRecognizer(scrub)
+            context.coordinator.scrubPan = scrub
+        }
         context.coordinator.player = player
         vc.player = player
         vc.showsPlaybackControls = true
