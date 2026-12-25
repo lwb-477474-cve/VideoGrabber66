@@ -103,10 +103,13 @@ jobs:
         continue-on-error: true
         run: |
           echo "=== logic regression tests ===" | tee -a build.log
+          # ★ 2026-12-25：Xcode 16.4 的模拟器里没有 iPhone 15（只有 iPhone 16 起），
+          #   原来的 name=iPhone 15 会让 xcodebuild 直接报 "Unable to find a device"
+          #   → 测试被 continue-on-error 静默跳过（run #1 就白跑了一次测试）。
           xcodebuild test \
             -project VideoGrab.xcodeproj \
             -scheme VideoGrabTests \
-            -destination 'platform=iOS Simulator,name=iPhone 15' \
+            -destination 'platform=iOS Simulator,OS=latest,name=iPhone 16' \
             2>&1 | tee -a build.log || echo "!! 回归测试没通过（原因见上面）" | tee -a build.log
 
       - name: Build (unsigned)

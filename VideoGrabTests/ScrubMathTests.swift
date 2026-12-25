@@ -1,5 +1,4 @@
 import XCTest
-@testable import VideoGrab
 
 /// 左右滑动调进度 —— 纯计算的回归集。
 /// 判据全是能一眼手算出来的值，别写"我觉得差不多"。
