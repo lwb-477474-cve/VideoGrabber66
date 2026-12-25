@@ -1,5 +1,6 @@
 import AVFoundation
 import AVKit
+import QuartzCore
 import SwiftUI
 import UIKit
 
@@ -84,6 +85,12 @@ struct PlayerSheet: View {
     @State private var sawSystemGone = false
     /// 正在滑动（拖进度条 / 左右滑动调进度都算）
     @State private var dragActive = false
+    /// ★ 正在用我们自己补的「左右滑调进度」手势。
+    ///   跟 dragActive 分开：TouchObserver 的 onDragEnded 可能比手势结束更早到，
+    ///   只靠 dragActive 会把两颗按钮提前放出来。
+    @State private var scrubbing = false
+    /// ★ 滑动调进度时屏幕中央那块时间 HUD（每帧只刷新它，不重算整个 PlayerSheet）
+    @StateObject private var scrubHud = ScrubHudModel()
     /// 兜底模式（完全读不到系统控制条）下我们自己算的显隐
     @State private var fallbackOn = false
 
@@ -141,7 +148,7 @@ struct PlayerSheet: View {
     /// 我们这两个图标最终显示到什么程度（0 = 完全不见，1 = 完全显示）
     private var shownAlpha: CGFloat {
         // 滑动 / 拖进度条期间强制收起 —— 用户明确要求"调进度时按钮不许出现"
-        if dragActive { return 0 }
+        if dragActive || scrubbing { return 0 }
         // 能读到系统控制条 → 直接用它的透明度（连渐变一起跟）
         return mirrorSystem ? systemAlpha : (fallbackOn ? 1 : 0)
     }
@@ -271,7 +278,24 @@ struct PlayerSheet: View {
                      onDragBegan: { dragBegan() },
                      onDragEnded: { dragEnded() },
                      onSystemControls: { systemControls($0) },
-                     onSwipeDown: { dismiss() })
+                     onSwipeDown: { dismiss() },
+                     onScrubBegan: { t in
+                         scrubbing = true
+                         dragBegan()
+                         scrubHud.begin(at: t)
+                     },
+                     onScrubChanged: { t in
+                         scrubHud.update(to: t)
+                     },
+                     onScrubEnded: {
+                         scrubbing = false
+                         dragEnded()
+                         scrubHud.end()
+                     })
+                .ignoresSafeArea()
+
+            // ★ 左右滑动调进度时的时间 HUD（屏幕中央）
+            ScrubHUDView(model: scrubHud)
                 .ignoresSafeArea()
 
             if box.loading && box.error == nil {
@@ -407,6 +431,7 @@ struct PlayerSheet: View {
         .onDisappear {
             hideTask?.cancel()
             orientationRetry?.cancel()
+            scrubHud.cancel()
             box.stop()
             ScreenOrientation.portrait()      // 退出播放器回竖屏，别把界面留在横着
             AppAudio.release()
@@ -955,6 +980,11 @@ private struct PlayerVC: UIViewControllerRepresentable {
     let onSystemControls: (CGFloat) -> Void
     /// ★ v1.0.127：手指明显往下划 → 关掉播放页
     let onSwipeDown: () -> Void
+    /// ★ v1.0.276：左右滑动调进度（iOS 17 起系统播放器删了这条手势 → 我们照 iOS 16 的样子补回来）
+    /// 开始滑（给起点秒数）/ 滑到哪儿（给目标秒数）/ 结束（含惯性走完）
+    let onScrubBegan: (Double) -> Void
+    let onScrubChanged: (Double) -> Void
+    let onScrubEnded: () -> Void
 
     final class Coord: NSObject, AVPlayerViewControllerDelegate, UIGestureRecognizerDelegate {
         var onSystemExit: () -> Void = {}
@@ -964,6 +994,26 @@ private struct PlayerVC: UIViewControllerRepresentable {
         var onDragEnded: () -> Void = {}
         var onSystemControls: (CGFloat) -> Void = { _ in }
         var onSwipeDown: () -> Void = {}
+        var onScrubBegan: (Double) -> Void = { _ in }
+        var onScrubChanged: (Double) -> Void = { _ in }
+        var onScrubEnded: () -> Void = {}
+
+        /// 当前的播放器（updateUIViewController 里同步；手势里要拿时长 / 当前时间）
+        var player: AVPlayer?
+        /// 我们挂的「左右滑调进度」识别器
+        weak var scrubPan: UIPanGestureRecognizer?
+        /// 正在滑（含惯性阶段）
+        private var scrubActive = false
+        /// 这次拖动开始时是不是在播 —— 松手后要恢复
+        private var scrubWasPlaying = false
+        /// 这次拖动开始时的秒数（位移相对它换算）
+        private var scrubStart: Double = 0
+        /// 当前目标秒数（惯性阶段从这里继续推进）
+        private var scrubTarget: Double = 0
+        /// 惯性（松手后的减速滑行）
+        private var inertiaTask: Task<Void, Never>?
+        /// 系统控制条当前不透明度（0~1）—— 控制条显示时底部区域要让给系统时间轴
+        private var controlsAlpha: CGFloat = 0
 
         /// 只在"刚越过拖动阈值"那一下报一次
         private var dragReported = false
@@ -1002,7 +1052,9 @@ private struct PlayerVC: UIViewControllerRepresentable {
             // 类型：CALayer.opacity 是 Float、UIView.alpha 是 CGFloat → 统一转 CGFloat
             // （run #76 就是混用编译不过）。
             let op = CGFloat(v.layer.presentation()?.opacity ?? Float(v.alpha))
-            onSystemControls(v.isHidden ? 0 : op)
+            let alpha = v.isHidden ? 0 : op
+            controlsAlpha = alpha
+            onSystemControls(alpha)
         }
 
         /// 找系统那个"控制条"视图：类名里带 Controls、且有子视图的那一层。
@@ -1027,6 +1079,161 @@ private struct PlayerVC: UIViewControllerRepresentable {
         func gestureRecognizer(_ g: UIGestureRecognizer,
                                shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool {
             true
+        }
+
+        // ══ ★ v1.0.276：左右滑动调进度（照 iOS 16 系统播放器的手势补的）══
+        //
+        // 事实：iOS 16 的 AVPlayerViewController 自带「任意位置左右滑 → 画面实时跟着手指走，
+        // 松手带惯性」；iOS 17 起 Apple 把这条手势删了（用户在 iOS 26 上实测没有）。
+        // 系统那条已经不在，只能自己挂一条 UIPanGestureRecognizer —— 行为照 iOS 16 做：
+        //   · 任意位置（控制条显示/隐藏都行）横向滑 → 画面/时间实时跟着手指走
+        //   · 向右 = 快进，向左 = 快退；整屏宽 = 90 秒（横竖屏按屏宽比例，手感一致）
+        //   · 松手后带惯性继续滑一段再停（参数见 ScrubMath）
+        //   · 滑的时候屏幕上显示时间 HUD（ScrubHUDView）
+        // 不能抢的地方（交给系统）：
+        //   · 底部控制条 / 时间轴那一带（控制条显示时）
+        //   · 触摸点落在系统控件上（按钮、进度条）
+        //   · 竖着划（那是 TouchObserver 的「下滑关闭」）
+        //   · 双指（留给系统捏合）
+
+        /// 手势要不要开始 —— 这里把「什么算左右滑」的边界全部定死。
+        func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
+            guard let pan = g as? UIPanGestureRecognizer, pan === scrubPan else { return true }
+            guard let v = pan.view, let p = player else { return false }
+            let dur = p.currentItem?.duration.seconds ?? 0
+            guard dur.isFinite, dur > 1 else { return false }        // 直播/时长未知不接
+            guard pan.numberOfTouches <= 1 else { return false }     // 双指留给系统
+            let tr = pan.translation(in: v)
+            guard abs(tr.x) >= abs(tr.y) * 1.2, abs(tr.x) > 6 else { return false }
+            let loc = pan.location(in: v)
+            if isOnSystemControl(loc, in: v) { return false }
+            let wide = v.bounds.width > v.bounds.height
+            if controlsAlpha > 0.05, loc.y > v.bounds.height - (wide ? 80 : 130) {
+                return false                                         // 底部时间轴 → 交回系统
+            }
+            return true
+        }
+
+        /// 触摸点是不是落在系统控件（按钮 / 进度条）上。
+        /// 从 hitTest 命中的视图往上找类名；只在命中层是「控件那一小条」时才算 ——
+        /// 有些系统容器是全屏的，不能只凭类名带 Controls 就判（否则全屏都滑不动）。
+        private func isOnSystemControl(_ point: CGPoint, in root: UIView) -> Bool {
+            guard let hit = root.hitTest(point, with: nil) else { return false }
+            var cur: UIView? = hit
+            var depth = 0
+            while let u = cur, depth < 10 {
+                let name = String(describing: type(of: u))
+                if name.contains("Controls") || name.contains("Transport")
+                    || name.contains("Scrubber") || name.contains("Slider") {
+                    if u.bounds.height < root.bounds.height * 0.6 { return true }
+                }
+                cur = u.superview
+                depth += 1
+            }
+            return false
+        }
+
+        @objc func handleScrubPan(_ g: UIPanGestureRecognizer) {
+            guard let p = player, let v = g.view else { return }
+            let dur = p.currentItem?.duration.seconds ?? 0
+            guard dur.isFinite, dur > 1 else { return }
+            switch g.state {
+            case .began:
+                // 惯性还在滑的时候又按下去 → 从惯性当前的位置接着划，别用 player.currentTime
+                //（它可能还落后于最后一次 seek 的目标，链式快滑会往回跳一小段）
+                let wasInertia = (inertiaTask != nil)
+                inertiaTask?.cancel()
+                inertiaTask = nil
+                let now = p.currentTime().seconds
+                let base: Double
+                if wasInertia {
+                    base = scrubTarget
+                } else {
+                    base = (now.isFinite && now >= 0 && now <= dur) ? now : scrubTarget
+                }
+                scrubTarget = ScrubMath.clamped(base, duration: dur)
+                scrubStart = scrubTarget
+                scrubWasPlaying = (p.timeControlStatus == .playing) || p.rate > 0
+                if p.timeControlStatus == .playing { p.pause() }
+                scrubActive = true
+                onScrubBegan(scrubTarget)
+
+            case .changed:
+                guard scrubActive else { return }
+                let dx = Double(g.translation(in: v).x)
+                let t = ScrubMath.target(start: scrubStart, translation: dx,
+                                         width: Double(v.bounds.width), duration: dur)
+                scrubTarget = t
+                seek(to: t)
+                onScrubChanged(t)
+
+            case .ended:
+                guard scrubActive else { return }
+                scrubActive = false
+                let velocity = Double(g.velocity(in: v).x)
+                    * ScrubMath.secondsPerPoint(width: Double(v.bounds.width))
+                if ScrubMath.shouldStop(velocity: velocity) {
+                    finishScrub()
+                } else {
+                    startInertia(velocity: velocity, duration: dur)
+                }
+
+            case .cancelled, .failed:
+                guard scrubActive else { return }
+                scrubActive = false
+                finishScrub()
+
+            default:
+                break
+            }
+        }
+
+        /// 精确 seek（容差 0）—— 拖动时画面要逐帧跟上手指，跟 iOS 16 一样 "in sync with your motion"
+        private func seek(to t: Double) {
+            player?.seek(to: CMTime(seconds: t, preferredTimescale: 600),
+                         toleranceBefore: .zero, toleranceAfter: .zero)
+        }
+
+        /// 松手后的惯性：按松手速度继续滑，按 ScrubMath 的曲线减速到停（或顶到边界）。
+        private func startInertia(velocity: Double, duration: Double) {
+            inertiaTask?.cancel()
+            let target = self
+            inertiaTask = Task { @MainActor in
+                var v = velocity
+                var last = CACurrentMediaTime()
+                while !Task.isCancelled {
+                    try? await Task.sleep(nanoseconds: 16_000_000)
+                    if Task.isCancelled { return }
+                    let now = CACurrentMediaTime()
+                    let dt = min(max(now - last, 0.001), 0.05)
+                    last = now
+                    let step = ScrubMath.inertiaStep(target: target.scrubTarget, velocity: v,
+                                                     dt: dt, duration: duration)
+                    v = step.velocity
+                    if step.target != target.scrubTarget {
+                        target.scrubTarget = step.target
+                        target.seek(to: step.target)
+                        target.onScrubChanged(step.target)
+                    }
+                    if ScrubMath.shouldStop(velocity: v) { break }
+                }
+                guard !Task.isCancelled else { return }
+                target.finishScrub()
+            }
+        }
+
+        private func finishScrub() {
+            inertiaTask = nil
+            if scrubWasPlaying { player?.play() }
+            scrubWasPlaying = false
+            onScrubEnded()
+        }
+
+        /// 视图拆掉时收尾（惯性任务别留着）
+        func cancelScrub() {
+            inertiaTask?.cancel()
+            inertiaTask = nil
+            scrubActive = false
         }
         /// 退出全屏时不问原因，直接关播放器 —— 用户点这个 ✕ 就是想退出
         func playerViewController(
@@ -1055,6 +1262,21 @@ private struct PlayerVC: UIViewControllerRepresentable {
         touch.delaysTouchesEnded = false
         touch.delegate = context.coordinator
         vc.view.addGestureRecognizer(touch)
+
+        // ★ v1.0.276：左右滑动调进度（iOS 17 起系统播放器删了这条手势，照 iOS 16 补一条）。
+        //   cancelsTouchesInView = false：它识别时别把触摸从系统控件手里掐掉
+        //   （真落在控件上的情况在 gestureRecognizerShouldBegin 里已经让开了；
+        //    这里再加一道保险，避免误伤）。
+        let scrub = UIPanGestureRecognizer(target: context.coordinator,
+                                           action: #selector(Coord.handleScrubPan(_:)))
+        scrub.delegate = context.coordinator
+        scrub.maximumNumberOfTouches = 1
+        scrub.cancelsTouchesInView = false
+        scrub.delaysTouchesBegan = false
+        scrub.delaysTouchesEnded = false
+        vc.view.addGestureRecognizer(scrub)
+        context.coordinator.scrubPan = scrub
+        context.coordinator.player = player
         vc.player = player
         vc.showsPlaybackControls = true
         vc.videoGravity = .resizeAspect
@@ -1075,12 +1297,22 @@ private struct PlayerVC: UIViewControllerRepresentable {
         context.coordinator.onDragEnded = onDragEnded
         context.coordinator.onSystemControls = onSystemControls
         context.coordinator.onSwipeDown = onSwipeDown
+        context.coordinator.onScrubBegan = onScrubBegan
+        context.coordinator.onScrubChanged = onScrubChanged
+        context.coordinator.onScrubEnded = onScrubEnded
         // 只在真的换了播放器时才替换，绝不无条件重建
+        context.coordinator.player = player
         if vc.player !== player { vc.player = player }
         if vc.delegate !== context.coordinator { vc.delegate = context.coordinator }
         // 开关可能播放中途被改（用户去设置里拨），跟着变
         if vc.allowsPictureInPicturePlayback != allowsPiP {
             vc.allowsPictureInPicturePlayback = allowsPiP
         }
+    }
+
+    /// 播放页关掉时把惯性的任务收掉（不然它还抱着 coordinator 跑完那一小段）
+    static func dismantleUIViewController(_ uiViewController: AVPlayerViewController,
+                                          coordinator: Coord) {
+        coordinator.cancelScrub()
     }
 }

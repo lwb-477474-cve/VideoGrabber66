@@ -6,7 +6,7 @@
 仓库    https://github.com/LWB588585ROBIN/VideoGrab（私有，2026-10-21 搬过来的）
 构建    2026-10-22  GitHub Actions / macos-14 / Xcode 15.4
 适用    iOS 15.0 以上（你的 16.6 没问题）
-大小    14.72 MB
+大小    14.72 MB      sha256 6556fe66aaeabcfb...
 
 v1.0.275 = 设置里新增「APP图标」：默认 + 20 个备用，点一下即换
 

@@ -206,6 +206,10 @@ targets:
       #   21 项（默认 + 20 备用）、id 格式、名字不重复，这些是"图标和名字会不会错位"的底线。
       #   ★ 真换图标那部分（AppIconStore）依赖 UIApplication，进不了测试目标，所以拆成两个文件。
       - path: app/AppIconCatalog.swift
+      # ★ v1.0.276：左右滑动调进度的纯计算（只 import Foundation）——
+      #   「整屏宽 = 90 秒」「松手惯性的衰减」「顶到边界要停」全是算出来的，
+      #   光看代码看不出对不对，必须跑。挂手势那部分在 PlayerSheet.swift（依赖 UIKit，不进这里）。
+      - path: app/ScrubMath.swift
       - path: VideoGrabTests
     settings:
       base:
