@@ -1,0 +1,4 @@
+name: ping
+on: workflow_dispatch
+jobs:/n  hi:/n    runs-on: ubuntu-latest
+    steps:/n      - run: echo hi
