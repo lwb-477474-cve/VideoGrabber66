@@ -993,8 +993,17 @@ private struct PlayerVC: UIViewControllerRepresentable {
         private var scrubActive = false
         /// 这次触摸序列被判定为"不是调进度"（竖着划 / 落在系统时间轴上）→ 整段忽略
         private var scrubIgnored = false
-        /// 这次拖动开始时是不是在播 —— 松手后要恢复
-        private var scrubWasPlaying = false
+        /// ★ v1.0.279：这次拖动开始时播放器是不是在播 —— 松手后要恢复。
+        ///   **整条拖动链沿用它**（含惯性、连续多下、上次恢复还欠着的那一小段），
+        ///   绝不在链中途按"现在有没有在播"重算 —— 拖动中播放器是被我们自己暂停的，
+        ///   中途重算必然读到"没在播" → 松手后不恢复（用户实测：滑完视频停住不继续播）。
+        private var scrubWantsPlay = false
+        /// ★ v1.0.279：松手 / 惯性走完了，但还欠一次「恢复播放」。
+        ///   等**最后一个 seek 落定**再调 play() —— 精确 seek 还在飞的时候调 play
+        ///   会被吞掉，seek 完成后视频仍停在暂停态。
+        private var resumePending = false
+        /// ★ v1.0.279：松手后的兜底（seek 回调迟迟不来 / play 被吞时把播放接回去）
+        private var resumeWatchdog: Task<Void, Never>?
         /// 这次拖动开始时的秒数（位移相对它换算）
         private var scrubStart: Double = 0
         /// 当前目标秒数（惯性阶段从这里继续推进）
@@ -1121,6 +1130,14 @@ private struct PlayerVC: UIViewControllerRepresentable {
             return nil
         }
 
+        /// 播放器现在是不是"想播着"：正在播，或想播但在缓冲（.waitingToPlayAtSpecifiedRate）。
+        /// ★ 不能只看 `== .playing`：刚 seek 完 / 网络缓冲那一下会读到 false，
+        ///   把"我刚才明明在播"错判成"用户本来就暂停着" → 松手后不恢复（v1.0.279 修）。
+        private var wantsPlayback: Bool {
+            guard let p = player else { return false }
+            return p.timeControlStatus != .paused || p.rate > 0
+        }
+
         @objc func handleScrubPan(_ g: UIPanGestureRecognizer) {
             guard let p = player, let v = g.view else { return }
             let dur = p.currentItem?.duration.seconds ?? 0
@@ -1150,7 +1167,15 @@ private struct PlayerVC: UIViewControllerRepresentable {
                 // 惯性还在滑的时候又按下去 → 从惯性当前的位置接着划（别用 player.currentTime，
                 // 它可能还落后于最后一次 seek 的目标，链式快滑会往回跳一小段）
                 let wasInertia = (displayLink != nil)
+                // ★ v1.0.279：是不是同一条拖动链（惯性还没走完 / 上一次松手的恢复还欠着）。
+                //   链中途播放器是被我们自己暂停的 → 不能重新看"现在在不在播"，
+                //   否则连滑第二下起必然读到暂停，scrubWantsPlay 被清成 false → 不再恢复播放。
+                let chainContinues = wasInertia || scrubActive || resumePending
                 stopInertia()
+                resumePending = false
+                resumeWatchdog?.cancel()
+                resumeWatchdog = nil
+                if !chainContinues { scrubWantsPlay = wantsPlayback }
                 let now = p.currentTime().seconds
                 let base: Double
                 if wasInertia {
@@ -1161,8 +1186,8 @@ private struct PlayerVC: UIViewControllerRepresentable {
                 scrubTarget = ScrubMath.clamped(base, duration: dur)
                 scrubStart = scrubTarget
                 lastSeekRequest = scrubTarget
-                scrubWasPlaying = (p.timeControlStatus == .playing) || p.rate > 0
-                if p.timeControlStatus == .playing { p.pause() }
+                // 在播（或缓冲中想播）→ 先暂停：画面定住跟手；松手后由 finishScrub 恢复
+                if wantsPlayback { p.pause() }
                 scrubActive = true
                 onScrubBegan()
 
@@ -1211,7 +1236,9 @@ private struct PlayerVC: UIViewControllerRepresentable {
                     guard let self else { return }
                     self.seekInFlight = false
                     if abs(self.scrubTarget - self.lastSeekRequest) > 0.0005 {
-                        self.pumpSeek()
+                        self.pumpSeek()          // 还有更新的目标 → 补发
+                    } else {
+                        self.tryResumeIfReady()  // 最后一个 seek 落定 → 把播放接回去
                     }
                 }
             }
@@ -1254,18 +1281,64 @@ private struct PlayerVC: UIViewControllerRepresentable {
         }
 
         private func finishScrub() {
-            pumpSeek()                 // 把最后落点补上（如果还差一点没发）
-            if scrubWasPlaying { player?.play() }
-            scrubWasPlaying = false
+            stopInertia()
             scrubActive = false
+            if scrubWantsPlay { resumePending = true }
+            let wantResume = resumePending
+            pumpSeek()                 // 把最后落点补上（如果还差一点没发）
             onScrubEnded()
+            tryResumeIfReady()         // 没有 seek 在飞 → 立刻恢复；在飞 → 等 seek 回调
+            if wantResume { startResumeGuard() }
+        }
+
+        /// 欠着「恢复播放」且没有 seek 在路上 → 现在恢复。
+        /// ★ v1.0.279：**必须等最后一个 seek 落定再调 play()**。
+        ///   精确 seek 还在飞时调 play 会被 AVPlayer 吞掉，seek 完成后视频仍停在暂停态 ——
+        ///   用户 iOS 26 实测到的「滑完变成暂停、不会自动继续播」就是这个。
+        private func tryResumeIfReady() {
+            guard resumePending, !scrubActive, displayLink == nil, let p = player else { return }
+            if seekInFlight { return }                       // 等 seek 回调 → 回来会再进这里
+            if abs(scrubTarget - lastSeekRequest) >= 0.0005 {
+                pumpSeek()                                   // 最后落点还没发 → 发了等回调
+                return
+            }
+            resumePending = false
+            scrubWantsPlay = false
+            p.play()
+        }
+
+        /// ★ v1.0.279：松手后的兜底 —— 正常走 seek 回调恢复；这里只防两种意外：
+        ///   ① seek 回调迟迟不来（丢了）→ 200ms 后直接恢复，别让视频卡在暂停
+        ///   ② play() 被系统吞了（调完仍是暂停态）→ 再补一次
+        private func startResumeGuard() {
+            resumeWatchdog?.cancel()
+            resumeWatchdog = Task { @MainActor [weak self] in
+                try? await Task.sleep(nanoseconds: 200_000_000)
+                guard let self, !Task.isCancelled,
+                      !self.scrubActive, self.displayLink == nil else { return }
+                if self.resumePending {
+                    self.resumePending = false
+                    self.scrubWantsPlay = false
+                    self.player?.play()
+                }
+                try? await Task.sleep(nanoseconds: 250_000_000)
+                guard !Task.isCancelled,
+                      !self.scrubActive, self.displayLink == nil else { return }
+                if let p = self.player, p.timeControlStatus == .paused, p.rate == 0 {
+                    p.play()
+                }
+            }
         }
 
         /// 视图拆掉时收尾（惯性任务别留着）
         func cancelScrub() {
             stopInertia()
+            resumeWatchdog?.cancel()
+            resumeWatchdog = nil
             scrubActive = false
             scrubIgnored = false
+            resumePending = false
+            scrubWantsPlay = false
         }
         /// 退出全屏时不问原因，直接关播放器 —— 用户点这个 ✕ 就是想退出
         func playerViewController(
