@@ -1078,7 +1078,12 @@ private struct PlayerVC: UIViewControllerRepresentable {
             for v in chromeButtons {
                 pairs.append((v.convert(v.bounds, to: root), effectiveAlpha(of: v, root: root)))
             }
-            let visible = Self.dedupeRects(pairs.filter { $0.01 < $0.alpha }.map { $0.rect })
+            // ★★ 别用 `$0.01 < $0.alpha` 这种简写：Swift 会把 `$0.01` 当成 `$0.1`（第 2 个元素），
+            //   整句变成「alpha < alpha」恒假 → 筛出来永远是空 → 位置全走兜底 (158,47)。
+            //   v1.0.281 就是这么翻车的（横屏压在电视图标上、竖屏浮在上一行）。写显式循环。
+            var visibleRects: [CGRect] = []
+            for p in pairs where p.alpha > 0.01 { visibleRects.append(p.rect) }
+            let visible = Self.dedupeRects(visibleRects)
             // ★ v1.0.281：透明度只跟「左上角那一排」的系统按钮（✕/小窗/隔空播放…）——
             //   我们的按钮就贴在这排后面。不取全屏所有按钮的最大值：不同区域（中间播放键、
             //   底部条）淡入淡出的时刻不一定完全一致，取最大值会让我们的按钮比身边的邻居
@@ -1166,13 +1171,12 @@ private struct PlayerVC: UIViewControllerRepresentable {
                  .sorted { $0.midX < $1.midX }
         }
 
-        /// 一排按钮（已按 x 排序）的典型中心距；只有一个/没有时用 52（系统按钮常见间距）。
+        /// 一排按钮（已按 x 排序）里「最后两颗」的中心距 —— 我们的按钮就贴在最右那颗后面，
+        /// 用紧挨着的那段间距最自然；只有一颗/没有时用 52（系统按钮常见间距）。
         private static func centerGap(_ sorted: [CGRect]) -> CGFloat {
             guard sorted.count >= 2 else { return 52 }
-            var gaps: [CGFloat] = []
-            for i in 1..<sorted.count { gaps.append(sorted[i].midX - sorted[i - 1].midX) }
-            gaps.sort()
-            return max(36, min(80, gaps[gaps.count / 2]))
+            let g = sorted[sorted.count - 1].midX - sorted[sorted.count - 2].midX
+            return max(36, min(80, g))
         }
 
         /// 更新按钮位置 + 显隐。
