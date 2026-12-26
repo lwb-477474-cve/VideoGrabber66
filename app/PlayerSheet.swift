@@ -277,6 +277,7 @@ struct PlayerSheet: View {
                      onDragEnded: { dragEnded() },
                      onSystemControls: { systemControls($0) },
                      onSwipeDown: { dismiss() },
+                     onRotateRequest: { landscape in requestOrientation(landscape: landscape) },
                      onScrubBegan: {
                          scrubbing = true
                          dragBegan()
@@ -346,45 +347,10 @@ struct PlayerSheet: View {
                 //   这块区域贴着系统那个 ✕，位置一样；代价是"控制条藏着时点到左上角"
                 //   也会关掉播放器 —— 但比"关不掉"强得多。
 
-            // ── 横屏 / 竖屏：紧挨系统那排「隔空播放」的左边、同一行 ──
-            // 为什么用 GeometryReader 自己算位置：系统的控件是按"安全区"摆的，
-            // 横竖屏的安全区不一样（竖屏左右为 0、横屏刘海那侧约 46），
-            // 用固定 padding 会让横屏偏掉一截。这里按实测的两组数分别定位。
-            GeometryReader { geo in
-                // ★ 图标样式和点击动作都按【实际方向】判断，不按我们记的那个状态 ——
-                //   否则转屏请求被系统丢掉时（弹层动画没结束时就会），图标先变了、屏幕没转，
-                //   用户就得再点一次才进横屏（实测反馈就是这个）。
-                let wide = geo.size.width > geo.size.height
-                Button {
-                    requestOrientation(landscape: !wide)
-                } label: {
-                    Image(systemName: wide
-                          ? "arrow.down.right.and.arrow.up.left"
-                          : "arrow.up.left.and.arrow.down.right")
-                        .font(.system(size: Self.landscapeIconSize))
-                        .foregroundStyle(.white)
-                        // 极淡阴影：亮画面上也看得见；黑底上完全看不出来，不影响"无底座"观感
-                        .shadow(color: .black.opacity(0.4), radius: 3, y: 1)
-                        .frame(width: 48, height: 48)     // 触控区比图标大，好按
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                // ★ v1.0.278：命中开关只挂在按钮自己身上 —— 原先挂在整屏 GeometryReader 上，
-                //   控制条显示期间（shownAlpha>0.5）那一整屏都可能截走触摸，滑动手势在部分区域失效。
-                .allowsHitTesting(shownAlpha > 0.5)
-                // 横屏：左上角、小窗图标右边（跟它同间距、同一水平线）
-                //   ★ 减去窗口左侧的安全区宽度 → 换算成【屏幕坐标】（系统图标就是这个基准）
-                // 竖屏：右下角、跟系统的「隔空播放」同一行（用户说 OK，没动）
-                .position(x: wide ? Self.lsLeadingWide - Self.windowSafeLead()
-                                  : geo.size.width - Self.lsTrailingTall,
-                          y: wide ? Self.lsTopWide
-                                  : geo.size.height - Self.lsBottomTall)
-            }
-            // 透明度直接跟着系统控制条走（0~1 连续值）→ 连淡入淡出的节奏都一致
-            .opacity(shownAlpha)
-            // 兜底模式下自己补一个短渐变（节奏跟系统那套接近）；
-            // ★ 镜像模式必须传 nil —— 数值本来就是一帧帧从系统搬来的，再加动画等于慢两拍
-            .animation(mirrorSystem ? nil : .easeOut(duration: 0.25), value: shownAlpha)
+            // ★★ v1.0.280：「横竖屏 / 全屏」按钮已从 SwiftUI 叠层**搬进 UIKit**（PlayerVC.Coord 里）——
+            //    位置按系统按钮的真实 frame 现场算（竖屏=左上角那排系统图标右边，横屏=右下角那组
+            //    系统按钮左边），透明度直接搬系统按钮此刻的真实透明度 → 跟系统按钮同一帧显隐。
+            //    旧版写死旧手机的坐标 + 经 SwiftUI 状态转发，大屏/新系统上就偏、就不同步。
 
             // ★ v1.0.115 续看：这次是"从上次位置接着播"时，顶部弹一颗小药丸。
             //   不常驻（6 秒后自己走）、平时完全不出现 —— 界面还是原来那么干净。
@@ -969,6 +935,8 @@ private struct PlayerVC: UIViewControllerRepresentable {
     let onSystemControls: (CGFloat) -> Void
     /// ★ v1.0.127：手指明显往下划 → 关掉播放页
     let onSwipeDown: () -> Void
+    /// ★ v1.0.280：点了我们自己的「横竖屏 / 全屏」按钮 → 请求切到指定方向（true = 要横屏）
+    let onRotateRequest: (Bool) -> Void
     /// ★ v1.0.276：左右滑动调进度（iOS 17 起系统播放器删了这条手势 → 我们照 iOS 16 的样子补回来）
     /// 开始滑 / 结束（含惯性走完）。★ v1.0.278：删了时间 HUD，所以不再需要"滑到哪"的回调。
     let onScrubBegan: () -> Void
@@ -982,6 +950,7 @@ private struct PlayerVC: UIViewControllerRepresentable {
         var onDragEnded: () -> Void = {}
         var onSystemControls: (CGFloat) -> Void = { _ in }
         var onSwipeDown: () -> Void = {}
+        var onRotateRequest: (Bool) -> Void = { _ in }
         var onScrubBegan: () -> Void = {}
         var onScrubEnded: () -> Void = {}
 
@@ -1026,44 +995,215 @@ private struct PlayerVC: UIViewControllerRepresentable {
         private weak var controlsView: UIView?
         private var watch: Task<Void, Never>?
 
+        // ══ ★★ v1.0.280：「横竖屏 / 全屏」按钮搬进 UIKit（与系统按钮同一坐标系）══
+        //
+        // 为什么推倒重做（用户在 16PM + iOS 26 上的两个实测反馈）：
+        //   ① 位置不对：旧版把坐标写死在 PlayerSheet 里（还是当年 iPhone 13 / iOS 16 从截图上
+        //      量的：竖屏距右 113/距下 53、横屏屏幕 x=158/y=47）。屏幕变大、iOS 26 又改了系统
+        //      控件布局 → 横屏和小窗贴在一起、竖屏挤在进度条上方。
+        //      → 现在不写死：现场扫出系统按钮的**真实 frame**，按它们的位置摆。
+        //        用户指定：**竖屏放左上角**（那排系统图标 ✕/小窗/隔空播放 的最右边、同间距）；
+        //                    **横屏放右下角**（右下那组系统按钮的左边、同一行）。
+        //   ② 不同步：旧版只找一次类名含 Controls 的容器、读它的透明度；iOS 26 控制条重做后
+        //      那个容器要么不是渐变的层、要么被重建 → 读数失效 → 退回自己定时的兜底 → 不跟系统同步。
+        //      → 现在不靠类名：直接扫**系统按钮本身**（小的、方形-ish、可交互的视图），每 16ms 把
+        //        它们「沿父链把呈现层透明度乘起来」的真实显示程度取最大 → 原样赋给我们的按钮。
+        //        系统按钮淡入到几成，我们就到几成（同一帧）。
+        //   （用户明确要求：播放器外观保持 iOS 16 风格，不升级 SDK —— 这里只管摆位和同步。）
+        private var rotateButton: UIButton?
+        /// 扫出来的系统控制按钮（用来算位置 + 算同步透明度）
+        private var chromeButtons: [UIView] = []
+        private var lastChromeScan: CFTimeInterval = 0
+        private var lastButtonWide: Bool?
+
         /// 开始盯系统控制条的显隐（**只读**，绝不改它）
         func startWatchingSystemControls(_ view: UIView) {
             playerView = view
+            installRotateButton(in: view)
             watch?.cancel()
             watch = Task { @MainActor [weak self] in
                 while !Task.isCancelled {
                     // 播放器关了就把这条循环断掉（self 是弱引用，不能一直空转）
                     guard let self else { return }
                     self.pollSystemControls()
-                    // 16ms 一次（约每秒 60 次，跟屏幕刷新同步）。原来是 100ms → 33ms → 现在 16ms。
-                    // 只读两个属性，开销可以忽略；这是把"时序差"压到一帧以内。
+                    // 16ms 一次（约每秒 60 次，跟屏幕刷新同步）
                     try? await Task.sleep(nanoseconds: 16_000_000)   // 16ms
                 }
             }
         }
 
+        private func installRotateButton(in root: UIView) {
+            if rotateButton?.superview === root { return }
+            rotateButton?.removeFromSuperview()
+            let b = UIButton(type: .custom)
+            b.frame = CGRect(x: -200, y: -200, width: 48, height: 48)   // 先摆屏外，量到位置再挪
+            b.backgroundColor = .clear
+            b.tintColor = .white
+            b.alpha = 0
+            b.isUserInteractionEnabled = false
+            b.layer.shadowColor = UIColor.black.cgColor
+            b.layer.shadowOpacity = 0.4
+            b.layer.shadowRadius = 3
+            b.layer.shadowOffset = CGSize(width: 0, height: 1)
+            b.addTarget(self, action: #selector(handleRotateTap), for: .touchUpInside)
+            root.addSubview(b)
+            rotateButton = b
+            lastButtonWide = nil
+        }
+
+        @objc private func handleRotateTap() {
+            guard let root = playerView else { return }
+            let wide = root.bounds.width > root.bounds.height
+            onRotateRequest(!wide)          // 切到相反的方向
+        }
+
         private func pollSystemControls() {
-            if controlsView == nil, let pv = playerView {
-                controlsView = Self.findControlsView(pv, 0)
+            guard let root = playerView else { return }
+            let now = CACurrentMediaTime()
+            // 定期重扫：转屏 / 系统重建控件之后自动跟上（旧版只找一次，引用失效就再也不更新）
+            let stale = chromeButtons.isEmpty || chromeButtons.contains { $0.window == nil }
+            if stale || now - lastChromeScan > 0.5 {
+                rescanChrome(root)
+                lastChromeScan = now
             }
-            guard let v = controlsView else { return }
-            // ★★ 读【呈现层】的**真实透明度数值**，原样报上去（不做阈值判定、不去抖）。
-            //   ① 为什么读呈现层：UIKit 动画在动画【开始】那一刻就把 model 值设成终值，
-            //      真正在屏幕上渐变的是呈现层。读 view.alpha 拿的是"目标"，读呈现层才是
-            //      "现在屏幕上是什么样"。
-            //   ② 为什么不判阈值：阈值会把渐变压成开关 —— 时刻也许对得上，但**节奏不对**，
-            //      用户一眼就看出我们的图标跟系统不是一路的（v1.0.77 就是这么错的）。
-            //   ③ 为什么不去抖：数值是连续的，本来就不会"跳"；去抖只会加大延迟。
-            // 类型：CALayer.opacity 是 Float、UIView.alpha 是 CGFloat → 统一转 CGFloat
-            // （run #76 就是混用编译不过）。
-            let op = CGFloat(v.layer.presentation()?.opacity ?? Float(v.alpha))
-            let alpha = v.isHidden ? 0 : op
-            controlsAlpha = alpha
-            onSystemControls(alpha)
+            // 每颗系统按钮此刻的真实透明度（呈现层，沿父链相乘）
+            var visibleRects: [CGRect] = []
+            var chromeAlpha: CGFloat = 0
+            for v in chromeButtons {
+                let a = effectiveAlpha(of: v, root: root)
+                if a > 0.01 {
+                    visibleRects.append(v.convert(v.bounds, to: root))
+                    chromeAlpha = max(chromeAlpha, a)
+                }
+            }
+            // 兜底（一颗系统按钮都没扫到）：退回老的「找 Controls 容器读透明度」
+            if chromeButtons.isEmpty {
+                if controlsView == nil { controlsView = Self.findControlsView(root, 0) }
+                if let cv = controlsView {
+                    let op = CGFloat(cv.layer.presentation()?.opacity ?? Float(cv.alpha))
+                    chromeAlpha = cv.isHidden ? 0 : op
+                }
+            }
+            controlsAlpha = chromeAlpha      // 供「底部时间轴让给系统」判断用
+            updateRotateButton(root: root, wide: root.bounds.width > root.bounds.height,
+                               visibleRects: visibleRects, chromeAlpha: chromeAlpha)
+        }
+
+        /// 扫系统控制按钮：小的、方形-ish、可交互（或 UIControl）的视图。
+        /// ★ 不按类名找 —— iOS 26 重做了控制条，类名靠不住；按「大小 + 可交互」跨版本更稳。
+        private func rescanChrome(_ root: UIView) {
+            var found: [UIView] = []
+            func walk(_ v: UIView, _ depth: Int) {
+                if depth > 12 { return }
+                if let b = rotateButton, v === b { return }      // 不把我们的按钮当系统按钮
+                if v !== root, Self.isCandidateControl(v) { found.append(v) }
+                for s in v.subviews { walk(s, depth + 1) }
+            }
+            walk(root, 0)
+            chromeButtons = found
+        }
+
+        private static func isCandidateControl(_ v: UIView) -> Bool {
+            if v is UIActivityIndicatorView { return false }               // 缓冲转圈不算
+            let b = v.bounds
+            guard b.width >= 24, b.height >= 24, b.width <= 90, b.height <= 90 else { return false }
+            guard abs(b.width - b.height) <= 24 else { return false }    // 排除进度条等细长条
+            return (v is UIControl) || v.isUserInteractionEnabled
+        }
+
+        /// 一个视图此刻在屏幕上的**真实**透明度：沿父链把每层【呈现层】的不透明度乘起来。
+        /// 系统控制条是整条一起渐变的（动画在容器层上，子按钮自己的 alpha 不变）→ 这样才对。
+        private func effectiveAlpha(of v: UIView, root: UIView) -> CGFloat {
+            var a: CGFloat = 1
+            var cur: UIView? = v
+            while let u = cur {
+                if u.isHidden { return 0 }
+                let layer = u.layer.presentation() ?? u.layer
+                a *= CGFloat(layer.opacity)
+                if u === root { break }
+                cur = u.superview
+            }
+            return max(0, min(1, a))
+        }
+
+        /// 同中心的候选只留面积最大的那个（外层按钮）；去掉重复。
+        private static func dedupeRects(_ rects: [CGRect]) -> [CGRect] {
+            var out: [CGRect] = []
+            for r in rects.sorted(by: { $0.width * $0.height > $1.width * $1.height }) {
+                if out.contains(where: { abs($0.midX - r.midX) < 14 && abs($0.midY - r.midY) < 14 }) {
+                    continue
+                }
+                out.append(r)
+            }
+            return out
+        }
+
+        /// 一排按钮（已按 x 排序）的典型中心距；只有一个/没有时用 52（系统按钮常见间距）。
+        private static func centerGap(_ sorted: [CGRect]) -> CGFloat {
+            guard sorted.count >= 2 else { return 52 }
+            var gaps: [CGFloat] = []
+            for i in 1..<sorted.count { gaps.append(sorted[i].midX - sorted[i - 1].midX) }
+            gaps.sort()
+            return max(36, min(80, gaps[gaps.count / 2]))
+        }
+
+        /// 更新按钮位置 + 显隐。
+        /// 位置：竖屏 = 左上角那排系统图标（✕/小窗/隔空播放）的最右边；横屏 = 右下角那组系统按钮的左边。
+        /// 显隐：直接搬系统按钮此刻的真实透明度；拖动/惯性期间强制 0。
+        private func updateRotateButton(root: UIView, wide: Bool,
+                                        visibleRects: [CGRect], chromeAlpha: CGFloat) {
+            guard let btn = rotateButton else { return }
+            // 系统重建子视图后可能把我们压在下面 → 保证在最上层（只在不是最后一个时调）
+            if btn.superview === root, root.subviews.last !== btn {
+                root.bringSubviewToFront(btn)
+            }
+            // 图标按【实际方向】变（不按记忆的状态 → 转屏失败也不会图标先变）
+            if lastButtonWide != wide {
+                lastButtonWide = wide
+                let name = wide ? "arrow.down.right.and.arrow.up.left"
+                                : "arrow.up.left.and.arrow.down.right"
+                let cfg = UIImage.SymbolConfiguration(pointSize: 18, weight: .regular)
+                btn.setImage(UIImage(systemName: name, withConfiguration: cfg), for: .normal)
+            }
+            // 只在控制条可见时量位置（隐藏时读到的旧 frame 不可信）
+            if chromeAlpha > 0.05, !visibleRects.isEmpty {
+                let W = root.bounds.width, H = root.bounds.height
+                let uniq = Self.dedupeRects(visibleRects)
+                var center = btn.center
+                if wide {
+                    // 横屏：右下角那组系统按钮（进度条上方右边那排圆钮）的左边、同一行
+                    let cluster = uniq.filter { $0.midX > W * 0.5 && $0.midY > H * 0.62 }
+                                      .sorted { $0.midX < $1.midX }
+                    if let leftmost = cluster.first {
+                        center = CGPoint(x: leftmost.midX - Self.centerGap(cluster), y: leftmost.midY)
+                    } else {
+                        center = CGPoint(x: W - 113, y: H - 53)     // 兜底（旧常量）
+                    }
+                } else {
+                    // 竖屏：左上角那排系统按钮（✕ / 小窗 / 隔空播放）的最右边、同一行
+                    let cluster = uniq.filter { $0.midX < W * 0.5 && $0.midY < H * 0.25 }
+                                      .sorted { $0.midX < $1.midX }
+                    if let rightmost = cluster.last {
+                        center = CGPoint(x: rightmost.midX + Self.centerGap(cluster), y: rightmost.midY)
+                    } else {
+                        center = CGPoint(x: 158, y: 47)             // 兜底（旧常量）
+                    }
+                }
+                let half: CGFloat = 24
+                center.x = min(max(half + 2, center.x), W - half - 2)
+                center.y = min(max(half + 2, center.y), H - half - 2)
+                if btn.center != center { btn.center = center }
+            }
+            // 显隐：拖动/惯性期间强制收掉；其余直接搬系统按钮的真实透明度（同一帧）
+            let hideByScrub = scrubActive || displayLink != nil
+            let want: CGFloat = hideByScrub ? 0 : chromeAlpha
+            if abs(btn.alpha - want) > 0.004 { btn.alpha = want }
+            let tappable = want > 0.5
+            if btn.isUserInteractionEnabled != tappable { btn.isUserInteractionEnabled = tappable }
         }
 
         /// 找系统那个"控制条"视图：类名里带 Controls、且有子视图的那一层。
-        /// 找不到就返回 nil → 上层自动退回"自己算"的兜底逻辑。
+        /// 现在只在**扫不到任何系统按钮**时当兜底用。
         private static func findControlsView(_ v: UIView, _ depth: Int) -> UIView? {
             if depth > 8 { return nil }
             if String(describing: type(of: v)).contains("Controls"), !v.subviews.isEmpty {
@@ -1084,6 +1224,15 @@ private struct PlayerVC: UIViewControllerRepresentable {
         func gestureRecognizer(_ g: UIGestureRecognizer,
                                shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool {
             true
+        }
+
+        /// ★ v1.0.280：手指按在我们的「横竖屏」按钮上时，别把这一下同时当成「滑动调进度」。
+        func gestureRecognizer(_ g: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+            if let pan = g as? UIPanGestureRecognizer, pan === scrubPan,
+               let b = rotateButton, let sup = b.superview {
+                if b.frame.contains(touch.location(in: sup)) { return false }
+            }
+            return true
         }
 
         // ══ ★ v1.0.276：左右滑动调进度（照 iOS 16 系统播放器的手势补的；v1.0.278 按实机反馈重做）══
@@ -1339,6 +1488,12 @@ private struct PlayerVC: UIViewControllerRepresentable {
             scrubIgnored = false
             resumePending = false
             scrubWantsPlay = false
+            // ★ v1.0.280：连我们的按钮一起收掉（兄弟视图，别的不用管）
+            watch?.cancel()
+            watch = nil
+            rotateButton?.removeFromSuperview()
+            rotateButton = nil
+            chromeButtons.removeAll()
         }
         /// 退出全屏时不问原因，直接关播放器 —— 用户点这个 ✕ 就是想退出
         func playerViewController(
@@ -1361,7 +1516,8 @@ private struct PlayerVC: UIViewControllerRepresentable {
         touch.onDragBegan = { context.coordinator.onDragBegan() }
         touch.onDragEnded = { context.coordinator.onDragEnded() }
         touch.onSwipeDown = { context.coordinator.onSwipeDown() }
-        context.coordinator.startWatchingSystemControls(vc.view)   // 只读地盯系统控制条
+        context.coordinator.onRotateRequest = onRotateRequest
+        context.coordinator.startWatchingSystemControls(vc.view)   // 只读地盯系统控制条 + 装我们的横竖屏按钮
         touch.cancelsTouchesInView = false
         touch.delaysTouchesBegan = false
         touch.delaysTouchesEnded = false
@@ -1406,6 +1562,7 @@ private struct PlayerVC: UIViewControllerRepresentable {
         context.coordinator.onDragEnded = onDragEnded
         context.coordinator.onSystemControls = onSystemControls
         context.coordinator.onSwipeDown = onSwipeDown
+        context.coordinator.onRotateRequest = onRotateRequest
         context.coordinator.onScrubBegan = onScrubBegan
         context.coordinator.onScrubEnded = onScrubEnded
         // 只在真的换了播放器时才替换，绝不无条件重建
