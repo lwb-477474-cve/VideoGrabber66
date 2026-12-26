@@ -48,7 +48,7 @@ Target: arm64-apple-macosx15.0
 === libtorrent asset id: 941729429 ===
 total 27208
 drwxr-xr-x  3 runner  staff        96 Dec 25 17:02 .
-drwxr-xr-x  5 runner  staff       160 Dec 25 18:20 ..
+drwxr-xr-x  5 runner  staff       160 Dec 26 04:28 ..
 -rw-r--r--  1 runner  staff  13928000 Dec 25 17:02 libvideoGrabLT.a
 -- libtorrent 预编译产物就位
 === xcodegen generate ===
@@ -90,8 +90,8 @@ ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/X
 
 ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
 
-Build description signature: 0cb94bf07fca454a89497dda7c515ab8
-Build description path: /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/XCBuildData/0cb94bf07fca454a89497dda7c515ab8.xcbuilddata
+Build description signature: e0c975bbff0c3b3216200eab488a0820
+Build description path: /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/XCBuildData/e0c975bbff0c3b3216200eab488a0820.xcbuilddata
 ClangStatCache /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrab.xcodeproj
     /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -o /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache
@@ -104,6 +104,10 @@ CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrab.xcodeproj
     builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex
 
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrab.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Products/Debug-iphonesimulator
+
 WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrab-2e91a3cc58ae150ef7bd13b9cb139139-VFS-iphonesimulator/all-product-headers.yaml
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrab.xcodeproj
     write-file /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrab-2e91a3cc58ae150ef7bd13b9cb139139-VFS-iphonesimulator/all-product-headers.yaml
@@ -111,10 +115,6 @@ WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-a
 CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrab.xcodeproj
     builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
-
-CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Products/Debug-iphonesimulator
-    cd /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrab.xcodeproj
-    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Products/Debug-iphonesimulator
 
 WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/empty-VideoGrabTests.plist (in target 'VideoGrabTests' from project 'VideoGrab')
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
@@ -184,46 +184,8 @@ SwiftDriver VideoGrabTests normal arm64 com.apple.xcode.tools.swift.compiler (in
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name VideoGrabTests -Onone -enforce-exclusivity\=checked @/Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/Objects-normal/arm64/VideoGrabTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios15.0-simulator -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Index.noindex/DataStore -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Products/Debug-iphonesimulator -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/Objects-normal/arm64/VideoGrabTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/Objects-normal/arm64/VideoGrabTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/Objects-normal/arm64/VideoGrabTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/VideoGrabTests-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/VideoGrabTests-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/VideoGrabTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/VideoGrabTests-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/Objects-normal/arm64/VideoGrabTests-Swift.h -working-directory /Users/runner/work/VideoGrabber66/VideoGrabber66 -experimental-emit-module-separately -disable-cmo
 
-SwiftEmitModule normal arm64 Emitting\ module\ for\ VideoGrabTests (in target 'VideoGrabTests' from project 'VideoGrab')
-
-EmitSwiftModule normal arm64 (in target 'VideoGrabTests' from project 'VideoGrab')
-    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
-    
-
-SwiftCompile normal arm64 Compiling\ ShortVideoParse.swift,\ ShortVideoParseTests.swift,\ SiteRules.swift,\ SiteRulesTests.swift,\ UILayout.swift,\ UILayoutTests.swift,\ UserScript.swift,\ UserScriptTests.swift /Users/runner/work/VideoGrabber66/VideoGrabber66/app/ShortVideoParse.swift /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrabTests/ShortVideoParseTests.swift /Users/runner/work/VideoGrabber66/VideoGrabber66/app/SiteRules.swift /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrabTests/SiteRulesTests.swift /Users/runner/work/VideoGrabber66/VideoGrabber66/app/UILayout.swift /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrabTests/UILayoutTests.swift /Users/runner/work/VideoGrabber66/VideoGrabber66/app/UserScript.swift /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrabTests/UserScriptTests.swift (in target 'VideoGrabTests' from project 'VideoGrab')
-SwiftCompile normal arm64 /Users/runner/work/VideoGrabber66/VideoGrabber66/app/ShortVideoParse.swift (in target 'VideoGrabTests' from project 'VideoGrab')
-    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
-    
-
-SwiftCompile normal arm64 /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrabTests/ShortVideoParseTests.swift (in target 'VideoGrabTests' from project 'VideoGrab')
-    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
-    
-
-SwiftCompile normal arm64 /Users/runner/work/VideoGrabber66/VideoGrabber66/app/SiteRules.swift (in target 'VideoGrabTests' from project 'VideoGrab')
-    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
-    
-
-SwiftCompile normal arm64 /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrabTests/SiteRulesTests.swift (in target 'VideoGrabTests' from project 'VideoGrab')
-    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
-    
-
-SwiftCompile normal arm64 /Users/runner/work/VideoGrabber66/VideoGrabber66/app/UILayout.swift (in target 'VideoGrabTests' from project 'VideoGrab')
-    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
-    
-
-SwiftCompile normal arm64 /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrabTests/UILayoutTests.swift (in target 'VideoGrabTests' from project 'VideoGrab')
-    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
-    
-
-SwiftCompile normal arm64 /Users/runner/work/VideoGrabber66/VideoGrabber66/app/UserScript.swift (in target 'VideoGrabTests' from project 'VideoGrab')
-    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
-    
-
-SwiftCompile normal arm64 /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrabTests/UserScriptTests.swift (in target 'VideoGrabTests' from project 'VideoGrab')
-    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
-    
-
 SwiftCompile normal arm64 Compiling\ AppIconCatalog.swift,\ AppIconCatalogTests.swift,\ BiliParse.swift,\ BiliParseTests.swift,\ BlockList.swift,\ BlockListTests.swift,\ CompressPlan.swift,\ CompressPlanTests.swift,\ LinkText.swift /Users/runner/work/VideoGrabber66/VideoGrabber66/app/AppIconCatalog.swift /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrabTests/AppIconCatalogTests.swift /Users/runner/work/VideoGrabber66/VideoGrabber66/app/BiliParse.swift /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrabTests/BiliParseTests.swift /Users/runner/work/VideoGrabber66/VideoGrabber66/app/BlockList.swift /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrabTests/BlockListTests.swift /Users/runner/work/VideoGrabber66/VideoGrabber66/app/CompressPlan.swift /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrabTests/CompressPlanTests.swift /Users/runner/work/VideoGrabber66/VideoGrabber66/app/LinkText.swift (in target 'VideoGrabTests' from project 'VideoGrab')
+
 SwiftCompile normal arm64 /Users/runner/work/VideoGrabber66/VideoGrabber66/app/AppIconCatalog.swift (in target 'VideoGrabTests' from project 'VideoGrab')
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     
@@ -257,6 +219,12 @@ SwiftCompile normal arm64 /Users/runner/work/VideoGrabber66/VideoGrabber66/Video
     
 
 SwiftCompile normal arm64 /Users/runner/work/VideoGrabber66/VideoGrabber66/app/LinkText.swift (in target 'VideoGrabTests' from project 'VideoGrab')
+    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
+    
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ VideoGrabTests (in target 'VideoGrabTests' from project 'VideoGrab')
+
+EmitSwiftModule normal arm64 (in target 'VideoGrabTests' from project 'VideoGrab')
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     
 
@@ -294,23 +262,57 @@ SwiftCompile normal arm64 /Users/runner/work/VideoGrabber66/VideoGrabber66/Video
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     
 
+SwiftCompile normal arm64 Compiling\ ShortVideoParse.swift,\ ShortVideoParseTests.swift,\ SiteRules.swift,\ SiteRulesTests.swift,\ UILayout.swift,\ UILayoutTests.swift,\ UserScript.swift,\ UserScriptTests.swift /Users/runner/work/VideoGrabber66/VideoGrabber66/app/ShortVideoParse.swift /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrabTests/ShortVideoParseTests.swift /Users/runner/work/VideoGrabber66/VideoGrabber66/app/SiteRules.swift /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrabTests/SiteRulesTests.swift /Users/runner/work/VideoGrabber66/VideoGrabber66/app/UILayout.swift /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrabTests/UILayoutTests.swift /Users/runner/work/VideoGrabber66/VideoGrabber66/app/UserScript.swift /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrabTests/UserScriptTests.swift (in target 'VideoGrabTests' from project 'VideoGrab')
+
+SwiftCompile normal arm64 /Users/runner/work/VideoGrabber66/VideoGrabber66/app/ShortVideoParse.swift (in target 'VideoGrabTests' from project 'VideoGrab')
+    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
+    
+
+SwiftCompile normal arm64 /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrabTests/ShortVideoParseTests.swift (in target 'VideoGrabTests' from project 'VideoGrab')
+    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
+    
+
+SwiftCompile normal arm64 /Users/runner/work/VideoGrabber66/VideoGrabber66/app/SiteRules.swift (in target 'VideoGrabTests' from project 'VideoGrab')
+    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
+    
+
+SwiftCompile normal arm64 /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrabTests/SiteRulesTests.swift (in target 'VideoGrabTests' from project 'VideoGrab')
+    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
+    
+
+SwiftCompile normal arm64 /Users/runner/work/VideoGrabber66/VideoGrabber66/app/UILayout.swift (in target 'VideoGrabTests' from project 'VideoGrab')
+    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
+    
+
+SwiftCompile normal arm64 /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrabTests/UILayoutTests.swift (in target 'VideoGrabTests' from project 'VideoGrab')
+    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
+    
+
+SwiftCompile normal arm64 /Users/runner/work/VideoGrabber66/VideoGrabber66/app/UserScript.swift (in target 'VideoGrabTests' from project 'VideoGrab')
+    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
+    
+
+SwiftCompile normal arm64 /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrabTests/UserScriptTests.swift (in target 'VideoGrabTests' from project 'VideoGrab')
+    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
+    
+
 SwiftDriverJobDiscovery normal arm64 Emitting module for VideoGrabTests (in target 'VideoGrabTests' from project 'VideoGrab')
 
 SwiftDriver\ Compilation\ Requirements VideoGrabTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'VideoGrabTests' from project 'VideoGrab')
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name VideoGrabTests -Onone -enforce-exclusivity\=checked @/Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/Objects-normal/arm64/VideoGrabTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios15.0-simulator -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Index.noindex/DataStore -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Products/Debug-iphonesimulator -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/Objects-normal/arm64/VideoGrabTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/Objects-normal/arm64/VideoGrabTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/Objects-normal/arm64/VideoGrabTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/VideoGrabTests-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/VideoGrabTests-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/VideoGrabTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/VideoGrabTests-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/Objects-normal/arm64/VideoGrabTests-Swift.h -working-directory /Users/runner/work/VideoGrabber66/VideoGrabber66 -experimental-emit-module-separately -disable-cmo
 
-SwiftDriverJobDiscovery normal arm64 Compiling LinkTextTests.swift, LogicTests.swift, M3U8.swift, MagnetStatus.swift, MagnetStatusTests.swift, PlaylistAnchor.swift, ScrubMath.swift, ScrubMathTests.swift (in target 'VideoGrabTests' from project 'VideoGrab')
-
 SwiftDriverJobDiscovery normal arm64 Compiling ShortVideoParse.swift, ShortVideoParseTests.swift, SiteRules.swift, SiteRulesTests.swift, UILayout.swift, UILayoutTests.swift, UserScript.swift, UserScriptTests.swift (in target 'VideoGrabTests' from project 'VideoGrab')
 
-Copy /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Products/Debug-iphonesimulator/VideoGrabTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/Objects-normal/arm64/VideoGrabTests.swiftmodule (in target 'VideoGrabTests' from project 'VideoGrab')
-    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
-    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/Objects-normal/arm64/VideoGrabTests.swiftmodule /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Products/Debug-iphonesimulator/VideoGrabTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+SwiftDriverJobDiscovery normal arm64 Compiling LinkTextTests.swift, LogicTests.swift, M3U8.swift, MagnetStatus.swift, MagnetStatusTests.swift, PlaylistAnchor.swift, ScrubMath.swift, ScrubMathTests.swift (in target 'VideoGrabTests' from project 'VideoGrab')
 
 SwiftMergeGeneratedHeaders /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/DerivedSources/VideoGrabTests-Swift.h /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/Objects-normal/arm64/VideoGrabTests-Swift.h (in target 'VideoGrabTests' from project 'VideoGrab')
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     builtin-swiftHeaderTool -arch arm64 /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/Objects-normal/arm64/VideoGrabTests-Swift.h -o /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/DerivedSources/VideoGrabTests-Swift.h
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Products/Debug-iphonesimulator/VideoGrabTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/Objects-normal/arm64/VideoGrabTests.swiftmodule (in target 'VideoGrabTests' from project 'VideoGrab')
+    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/Objects-normal/arm64/VideoGrabTests.swiftmodule /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Products/Debug-iphonesimulator/VideoGrabTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
 
 Copy /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Products/Debug-iphonesimulator/VideoGrabTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/Objects-normal/arm64/VideoGrabTests.swiftdoc (in target 'VideoGrabTests' from project 'VideoGrab')
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
@@ -342,14 +344,14 @@ Ignoring --strip-bitcode because --sign was not passed
 ExtractAppIntentsMetadata (in target 'VideoGrabTests' from project 'VideoGrab')
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name VideoGrabTests --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 15.0 --bundle-identifier com.luowenbin.videograb.tests --output /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Products/Debug-iphonesimulator/VideoGrabTests.xctest --target-triple arm64-apple-ios15.0-simulator --binary-file /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Products/Debug-iphonesimulator/VideoGrabTests.xctest/VideoGrabTests --dependency-file /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/Objects-normal/arm64/VideoGrabTests_dependency_info.dat --stringsdata-file /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/Objects-normal/arm64/VideoGrabTests.SwiftFileList --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/VideoGrabTests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/VideoGrabTests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/Objects-normal/arm64/VideoGrabTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
-2026-12-25 18:21:54.022 appintentsmetadataprocessor[3520:13451] Starting appintentsmetadataprocessor export
-2026-12-25 18:21:54.030 appintentsmetadataprocessor[3520:13451] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-12-26 04:29:14.771 appintentsmetadataprocessor[2869:11690] Starting appintentsmetadataprocessor export
+2026-12-26 04:29:14.776 appintentsmetadataprocessor[2869:11690] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 
 AppIntentsSSUTraining (in target 'VideoGrabTests' from project 'VideoGrab')
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Products/Debug-iphonesimulator/VideoGrabTests.xctest/Info.plist --temp-dir-path /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/ssu --bundle-id com.luowenbin.videograb.tests --product-path /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Products/Debug-iphonesimulator/VideoGrabTests.xctest --extracted-metadata-path /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Products/Debug-iphonesimulator/VideoGrabTests.xctest/Metadata.appintents --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Intermediates.noindex/VideoGrab.build/Debug-iphonesimulator/VideoGrabTests.build/VideoGrabTests.DependencyMetadataFileList --archive-ssu-assets
-2026-12-25 18:21:54.067 appintentsnltrainingprocessor[3523:13457] Parsing options for appintentsnltrainingprocessor
-2026-12-25 18:21:54.069 appintentsnltrainingprocessor[3523:13457] No AppShortcuts found - Skipping.
+2026-12-26 04:29:14.821 appintentsnltrainingprocessor[2891:11745] Parsing options for appintentsnltrainingprocessor
+2026-12-26 04:29:14.824 appintentsnltrainingprocessor[2891:11745] No AppShortcuts found - Skipping.
 
 RegisterExecutionPolicyException /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Products/Debug-iphonesimulator/VideoGrabTests.xctest (in target 'VideoGrabTests' from project 'VideoGrab')
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
@@ -359,50 +361,50 @@ Touch /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejy
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     /usr/bin/touch -c /Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Build/Products/Debug-iphonesimulator/VideoGrabTests.xctest
 
-Test Suite 'All tests' started at 2026-12-25 18:22:54.777.
-Test Suite 'VideoGrabTests.xctest' started at 2026-12-25 18:22:54.777.
-Test Suite 'AppIconCatalogTests' started at 2026-12-25 18:22:54.777.
+Test Suite 'All tests' started at 2026-12-26 04:30:11.951.
+Test Suite 'VideoGrabTests.xctest' started at 2026-12-26 04:30:11.951.
+Test Suite 'AppIconCatalogTests' started at 2026-12-26 04:30:11.951.
 Test Case '-[VideoGrabTests.AppIconCatalogTests testAlternateIDsAreExactly01To20]' started.
 Test Case '-[VideoGrabTests.AppIconCatalogTests testAlternateIDsAreExactly01To20]' passed (0.004 seconds).
 Test Case '-[VideoGrabTests.AppIconCatalogTests testFirstIsDefault]' started.
-Test Case '-[VideoGrabTests.AppIconCatalogTests testFirstIsDefault]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.AppIconCatalogTests testFirstIsDefault]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.AppIconCatalogTests testHueTitlesCount]' started.
-Test Case '-[VideoGrabTests.AppIconCatalogTests testHueTitlesCount]' passed (0.000 seconds).
+Test Case '-[VideoGrabTests.AppIconCatalogTests testHueTitlesCount]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.AppIconCatalogTests testListKeysAreUnique]' started.
-Test Case '-[VideoGrabTests.AppIconCatalogTests testListKeysAreUnique]' passed (0.000 seconds).
+Test Case '-[VideoGrabTests.AppIconCatalogTests testListKeysAreUnique]' passed (0.002 seconds).
 Test Case '-[VideoGrabTests.AppIconCatalogTests testOddIndexesAreDarkVariants]' started.
-Test Case '-[VideoGrabTests.AppIconCatalogTests testOddIndexesAreDarkVariants]' passed (0.003 seconds).
+Test Case '-[VideoGrabTests.AppIconCatalogTests testOddIndexesAreDarkVariants]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.AppIconCatalogTests testPreviewNameMatchesID]' started.
-Test Case '-[VideoGrabTests.AppIconCatalogTests testPreviewNameMatchesID]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.AppIconCatalogTests testPreviewNameMatchesID]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.AppIconCatalogTests testTitlesUniqueAndNotEmpty]' started.
 Test Case '-[VideoGrabTests.AppIconCatalogTests testTitlesUniqueAndNotEmpty]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.AppIconCatalogTests testTotalCount]' started.
-Test Case '-[VideoGrabTests.AppIconCatalogTests testTotalCount]' passed (0.001 seconds).
-Test Suite 'AppIconCatalogTests' passed at 2026-12-25 18:22:54.796.
-	 Executed 8 tests, with 0 failures (0 unexpected) in 0.014 (0.019) seconds
-Test Suite 'BiliParseTests' started at 2026-12-25 18:22:54.797.
+Test Case '-[VideoGrabTests.AppIconCatalogTests testTotalCount]' passed (0.000 seconds).
+Test Suite 'AppIconCatalogTests' passed at 2026-12-26 04:30:11.977.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.011 (0.025) seconds
+Test Suite 'BiliParseTests' started at 2026-12-26 04:30:12.074.
 Test Case '-[VideoGrabTests.BiliParseTests testAIDRecognition]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testAIDRecognition]' passed (0.016 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testAIDRecognition]' passed (0.002 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testAllQualitiesGroupsAndSorts]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testAllQualitiesGroupsAndSorts]' passed (0.004 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testAllQualitiesGroupsAndSorts]' passed (0.003 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testAllQualitiesNilWithoutDash]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testAllQualitiesNilWithoutDash]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testAllQualitiesNilWithoutDash]' passed (0.002 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testBVIDRecognition]' started.
 Test Case '-[VideoGrabTests.BiliParseTests testBVIDRecognition]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testFileNameStem]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testFileNameStem]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testFileNameStem]' passed (0.002 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testImgSubKeysFromNotLoggedInNav]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testImgSubKeysFromNotLoggedInNav]' passed (0.014 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testImgSubKeysFromNotLoggedInNav]' passed (0.085 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testImgSubKeysRejectsGarbage]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testImgSubKeysRejectsGarbage]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testImgSubKeysRejectsGarbage]' passed (0.002 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testMixinKeyRejectsShortKeys]' started.
 Test Case '-[VideoGrabTests.BiliParseTests testMixinKeyRejectsShortKeys]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testNoStreamReasonClassifies]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testNoStreamReasonClassifies]' passed (0.006 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testNoStreamReasonClassifies]' passed (0.005 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testPageParsing]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testPageParsing]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testPageParsing]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testPickAudioPrefersMp4a]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testPickAudioPrefersMp4a]' passed (0.157 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testPickAudioPrefersMp4a]' passed (0.221 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testPickVideoPrefersAVCWithinTopQuality]' started.
 Test Case '-[VideoGrabTests.BiliParseTests testPickVideoPrefersAVCWithinTopQuality]' passed (0.002 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testPickVideoTakesHighestQuality]' started.
@@ -410,51 +412,51 @@ Test Case '-[VideoGrabTests.BiliParseTests testPickVideoTakesHighestQuality]' pa
 Test Case '-[VideoGrabTests.BiliParseTests testPlatformRecognition]' started.
 Test Case '-[VideoGrabTests.BiliParseTests testPlatformRecognition]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testQualityName]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testQualityName]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testQualityName]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testRefPrefersBVID]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testRefPrefersBVID]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testRefPrefersBVID]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testStreamsFallbackToDurl]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testStreamsFallbackToDurl]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testStreamsFallbackToDurl]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testStreamsFromDASH]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testStreamsFromDASH]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testStreamsFromDASH]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testStreamsRejectsEmpty]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testStreamsRejectsEmpty]' passed (0.003 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testStreamsRejectsEmpty]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testVideoInfoPicksPageCID]' started.
 Test Case '-[VideoGrabTests.BiliParseTests testVideoInfoPicksPageCID]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testVideoInfoRejectsNoCID]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testVideoInfoRejectsNoCID]' passed (0.000 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testVideoInfoRejectsNoCID]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testWbiQueryEncodesChineseAndSpace]' started.
 Test Case '-[VideoGrabTests.BiliParseTests testWbiQueryEncodesChineseAndSpace]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testWbiQueryFiltersForbiddenChars]' started.
 Test Case '-[VideoGrabTests.BiliParseTests testWbiQueryFiltersForbiddenChars]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testWbiQueryMatchesReferenceCase1]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testWbiQueryMatchesReferenceCase1]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testWbiQueryMatchesReferenceCase1]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testWbiQuerySingleParam]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testWbiQuerySingleParam]' passed (0.001 seconds).
-Test Suite 'BiliParseTests' passed at 2026-12-25 18:22:55.046.
-	 Executed 25 tests, with 0 failures (0 unexpected) in 0.225 (0.249) seconds
-Test Suite 'BlockListTests' started at 2026-12-25 18:22:55.046.
+Test Case '-[VideoGrabTests.BiliParseTests testWbiQuerySingleParam]' passed (0.052 seconds).
+Test Suite 'BiliParseTests' passed at 2026-12-26 04:30:12.789.
+	 Executed 25 tests, with 0 failures (0 unexpected) in 0.387 (0.715) seconds
+Test Suite 'BlockListTests' started at 2026-12-26 04:30:12.789.
 Test Case '-[VideoGrabTests.BlockListTests testAddingWWWHostCoversTheBareOne]' started.
-Test Case '-[VideoGrabTests.BlockListTests testAddingWWWHostCoversTheBareOne]' passed (0.004 seconds).
+Test Case '-[VideoGrabTests.BlockListTests testAddingWWWHostCoversTheBareOne]' passed (0.002 seconds).
 Test Case '-[VideoGrabTests.BlockListTests testAddIsIdempotentAndRemovable]' started.
 Test Case '-[VideoGrabTests.BlockListTests testAddIsIdempotentAndRemovable]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BlockListTests testAddRejectsGarbage]' started.
-Test Case '-[VideoGrabTests.BlockListTests testAddRejectsGarbage]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.BlockListTests testAddRejectsGarbage]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.BlockListTests testBlocksByURLString]' started.
-Test Case '-[VideoGrabTests.BlockListTests testBlocksByURLString]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.BlockListTests testBlocksByURLString]' passed (0.025 seconds).
 Test Case '-[VideoGrabTests.BlockListTests testHitDoesNotMatchLookalikeDomain]' started.
-Test Case '-[VideoGrabTests.BlockListTests testHitDoesNotMatchLookalikeDomain]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.BlockListTests testHitDoesNotMatchLookalikeDomain]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BlockListTests testHitMatchesSelfAndSubdomains]' started.
-Test Case '-[VideoGrabTests.BlockListTests testHitMatchesSelfAndSubdomains]' passed (0.003 seconds).
+Test Case '-[VideoGrabTests.BlockListTests testHitMatchesSelfAndSubdomains]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BlockListTests testNormalizeRejectsGarbage]' started.
-Test Case '-[VideoGrabTests.BlockListTests testNormalizeRejectsGarbage]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.BlockListTests testNormalizeRejectsGarbage]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.BlockListTests testNormalizeStripsSchemePathPortAndWWW]' started.
-Test Case '-[VideoGrabTests.BlockListTests testNormalizeStripsSchemePathPortAndWWW]' passed (0.001 seconds).
-Test Suite 'BlockListTests' passed at 2026-12-25 18:22:55.062.
-	 Executed 8 tests, with 0 failures (0 unexpected) in 0.015 (0.017) seconds
-Test Suite 'CompressPlanTests' started at 2026-12-25 18:22:55.063.
+Test Case '-[VideoGrabTests.BlockListTests testNormalizeStripsSchemePathPortAndWWW]' passed (0.000 seconds).
+Test Suite 'BlockListTests' passed at 2026-12-26 04:30:12.824.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.032 (0.035) seconds
+Test Suite 'CompressPlanTests' started at 2026-12-26 04:30:12.825.
 Test Case '-[VideoGrabTests.CompressPlanTests testEtaText]' started.
-Test Case '-[VideoGrabTests.CompressPlanTests testEtaText]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.CompressPlanTests testEtaText]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.CompressPlanTests testEveryRatioIsBelowOne]' started.
 Test Case '-[VideoGrabTests.CompressPlanTests testEveryRatioIsBelowOne]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.CompressPlanTests testFitShrinksOnlyAndKeepsEvenNumbers]' started.
@@ -462,11 +464,11 @@ Test Case '-[VideoGrabTests.CompressPlanTests testFitShrinksOnlyAndKeepsEvenNumb
 Test Case '-[VideoGrabTests.CompressPlanTests testNoTierEverGrowsTheFile]' started.
 Test Case '-[VideoGrabTests.CompressPlanTests testNoTierEverGrowsTheFile]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.CompressPlanTests testPhotoEstimatesAlwaysShrink]' started.
-Test Case '-[VideoGrabTests.CompressPlanTests testPhotoEstimatesAlwaysShrink]' passed (0.000 seconds).
+Test Case '-[VideoGrabTests.CompressPlanTests testPhotoEstimatesAlwaysShrink]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.CompressPlanTests testQueueCapIsTwenty]' started.
-Test Case '-[VideoGrabTests.CompressPlanTests testQueueCapIsTwenty]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.CompressPlanTests testQueueCapIsTwenty]' passed (0.039 seconds).
 Test Case '-[VideoGrabTests.CompressPlanTests testQueueRunsOneAtATimeAndInOrder]' started.
-Test Case '-[VideoGrabTests.CompressPlanTests testQueueRunsOneAtATimeAndInOrder]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.CompressPlanTests testQueueRunsOneAtATimeAndInOrder]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.CompressPlanTests testRealCase496MBMatchesTheHandoffTable]' started.
 Test Case '-[VideoGrabTests.CompressPlanTests testRealCase496MBMatchesTheHandoffTable]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.CompressPlanTests testSpaceNeededLeavesAMargin]' started.
@@ -474,68 +476,68 @@ Test Case '-[VideoGrabTests.CompressPlanTests testSpaceNeededLeavesAMargin]' pas
 Test Case '-[VideoGrabTests.CompressPlanTests testTargetBitrateNeverExceedsCeiling]' started.
 Test Case '-[VideoGrabTests.CompressPlanTests testTargetBitrateNeverExceedsCeiling]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.CompressPlanTests testUnknownSourceInfoYieldsZeroNotASilentSkip]' started.
-Test Case '-[VideoGrabTests.CompressPlanTests testUnknownSourceInfoYieldsZeroNotASilentSkip]' passed (0.000 seconds).
-Test Suite 'CompressPlanTests' passed at 2026-12-25 18:22:55.072.
-	 Executed 11 tests, with 0 failures (0 unexpected) in 0.007 (0.010) seconds
-Test Suite 'LinkTextTests' started at 2026-12-25 18:22:55.073.
+Test Case '-[VideoGrabTests.CompressPlanTests testUnknownSourceInfoYieldsZeroNotASilentSkip]' passed (0.001 seconds).
+Test Suite 'CompressPlanTests' passed at 2026-12-26 04:30:13.027.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.045 (0.202) seconds
+Test Suite 'LinkTextTests' started at 2026-12-26 04:30:13.027.
 Test Case '-[VideoGrabTests.LinkTextTests testBareDomain]' started.
 Test Case '-[VideoGrabTests.LinkTextTests testBareDomain]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.LinkTextTests testBareDomainDoesNotSwallowSentences]' started.
-Test Case '-[VideoGrabTests.LinkTextTests testBareDomainDoesNotSwallowSentences]' passed (0.003 seconds).
+Test Case '-[VideoGrabTests.LinkTextTests testBareDomainDoesNotSwallowSentences]' passed (0.002 seconds).
 Test Case '-[VideoGrabTests.LinkTextTests testBiliKinds]' started.
 Test Case '-[VideoGrabTests.LinkTextTests testBiliKinds]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.LinkTextTests testExtractsBiliShareText]' started.
 Test Case '-[VideoGrabTests.LinkTextTests testExtractsBiliShareText]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.LinkTextTests testHintIsNonEmpty]' started.
-Test Case '-[VideoGrabTests.LinkTextTests testHintIsNonEmpty]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.LinkTextTests testHintIsNonEmpty]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.LinkTextTests testMagnet]' started.
-Test Case '-[VideoGrabTests.LinkTextTests testMagnet]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.LinkTextTests testMagnet]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.LinkTextTests testMagnetWithFullWidthPunctuation]' started.
-Test Case '-[VideoGrabTests.LinkTextTests testMagnetWithFullWidthPunctuation]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.LinkTextTests testMagnetWithFullWidthPunctuation]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.LinkTextTests testNormalizedReturnsCleanLink]' started.
-Test Case '-[VideoGrabTests.LinkTextTests testNormalizedReturnsCleanLink]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.LinkTextTests testNormalizedReturnsCleanLink]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.LinkTextTests testOtherPlatforms]' started.
 Test Case '-[VideoGrabTests.LinkTextTests testOtherPlatforms]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.LinkTextTests testRejectsLookalikeDomains]' started.
-Test Case '-[VideoGrabTests.LinkTextTests testRejectsLookalikeDomains]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.LinkTextTests testRejectsLookalikeDomains]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.LinkTextTests testRejectsPlainText]' started.
 Test Case '-[VideoGrabTests.LinkTextTests testRejectsPlainText]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.LinkTextTests testShortLinkIsRecognizedEvenWithoutBVID]' started.
 Test Case '-[VideoGrabTests.LinkTextTests testShortLinkIsRecognizedEvenWithoutBVID]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.LinkTextTests testStopsAtChineseAfterLink]' started.
-Test Case '-[VideoGrabTests.LinkTextTests testStopsAtChineseAfterLink]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.LinkTextTests testStopsAtChineseAfterLink]' passed (0.048 seconds).
 Test Case '-[VideoGrabTests.LinkTextTests testTrimsTrailingPunctuation]' started.
-Test Case '-[VideoGrabTests.LinkTextTests testTrimsTrailingPunctuation]' passed (0.001 seconds).
-Test Suite 'LinkTextTests' passed at 2026-12-25 18:22:55.097.
-	 Executed 14 tests, with 0 failures (0 unexpected) in 0.017 (0.025) seconds
-Test Suite 'LogicTests' started at 2026-12-25 18:22:55.098.
+Test Case '-[VideoGrabTests.LinkTextTests testTrimsTrailingPunctuation]' passed (0.000 seconds).
+Test Suite 'LinkTextTests' passed at 2026-12-26 04:30:13.293.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.058 (0.266) seconds
+Test Suite 'LogicTests' started at 2026-12-26 04:30:13.293.
 Test Case '-[VideoGrabTests.LogicTests testAnchorCandidatesComeFromRequestURLDeepestFirst]' started.
-Test Case '-[VideoGrabTests.LogicTests testAnchorCandidatesComeFromRequestURLDeepestFirst]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.LogicTests testAnchorCandidatesComeFromRequestURLDeepestFirst]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.LogicTests testAnchorGivesUpWhenItCannotTellTwoPilesApart]' started.
-Test Case '-[VideoGrabTests.LogicTests testAnchorGivesUpWhenItCannotTellTwoPilesApart]' passed (0.003 seconds).
+Test Case '-[VideoGrabTests.LogicTests testAnchorGivesUpWhenItCannotTellTwoPilesApart]' passed (0.002 seconds).
 Test Case '-[VideoGrabTests.LogicTests testAnchorGivesUpWhenNothingMatches]' started.
 Test Case '-[VideoGrabTests.LogicTests testAnchorGivesUpWhenNothingMatches]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.LogicTests testAnchorPicksRealSection]' started.
-Test Case '-[VideoGrabTests.LogicTests testAnchorPicksRealSection]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.LogicTests testAnchorPicksRealSection]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.LogicTests testParseThreeKeyPlaylist]' started.
-Test Case '-[VideoGrabTests.LogicTests testParseThreeKeyPlaylist]' passed (0.011 seconds).
+Test Case '-[VideoGrabTests.LogicTests testParseThreeKeyPlaylist]' passed (0.005 seconds).
 Test Case '-[VideoGrabTests.LogicTests testResolveLeavesAbsoluteAlone]' started.
-Test Case '-[VideoGrabTests.LogicTests testResolveLeavesAbsoluteAlone]' passed (0.061 seconds).
+Test Case '-[VideoGrabTests.LogicTests testResolveLeavesAbsoluteAlone]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.LogicTests testResolveRelative]' started.
-Test Case '-[VideoGrabTests.LogicTests testResolveRelative]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.LogicTests testResolveRelative]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.LogicTests testSanitizeEncodesBrokenPercent]' started.
-Test Case '-[VideoGrabTests.LogicTests testSanitizeEncodesBrokenPercent]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.LogicTests testSanitizeEncodesBrokenPercent]' passed (0.060 seconds).
 Test Case '-[VideoGrabTests.LogicTests testSanitizeEncodesChineseAndSpace]' started.
-Test Case '-[VideoGrabTests.LogicTests testSanitizeEncodesChineseAndSpace]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.LogicTests testSanitizeEncodesChineseAndSpace]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.LogicTests testSanitizeEncodesHash]' started.
-Test Case '-[VideoGrabTests.LogicTests testSanitizeEncodesHash]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.LogicTests testSanitizeEncodesHash]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.LogicTests testSanitizeKeepsGoodURLUntouched]' started.
-Test Case '-[VideoGrabTests.LogicTests testSanitizeKeepsGoodURLUntouched]' passed (0.073 seconds).
+Test Case '-[VideoGrabTests.LogicTests testSanitizeKeepsGoodURLUntouched]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.LogicTests testSanitizeKeepsQueryMark]' started.
 Test Case '-[VideoGrabTests.LogicTests testSanitizeKeepsQueryMark]' passed (0.000 seconds).
-Test Suite 'LogicTests' passed at 2026-12-25 18:22:55.353.
-	 Executed 12 tests, with 0 failures (0 unexpected) in 0.157 (0.256) seconds
-Test Suite 'MagnetStatusTests' started at 2026-12-25 18:22:55.353.
+Test Suite 'LogicTests' passed at 2026-12-26 04:30:13.423.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.071 (0.130) seconds
+Test Suite 'MagnetStatusTests' started at 2026-12-26 04:30:13.587.
 Test Case '-[VideoGrabTests.MagnetStatusTests testDefaultSelectionEmpty]' started.
 Test Case '-[VideoGrabTests.MagnetStatusTests testDefaultSelectionEmpty]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testDefaultSelectionFallsBackToBiggest]' started.
@@ -547,50 +549,50 @@ Test Case '-[VideoGrabTests.MagnetStatusTests testEmptyFileListIsTreatedAsNoMeta
 Test Case '-[VideoGrabTests.MagnetStatusTests testFileKindByExtension]' started.
 Test Case '-[VideoGrabTests.MagnetStatusTests testFileKindByExtension]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testFileNameIsBasename]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testFileNameIsBasename]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testFileNameIsBasename]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testFileProgress]' started.
 Test Case '-[VideoGrabTests.MagnetStatusTests testFileProgress]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testHumanRate]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testHumanRate]' passed (0.004 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testHumanRate]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testHumanSize]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testHumanSize]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testHumanSize]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testNewFieldsDefaultToOptimistic]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testNewFieldsDefaultToOptimistic]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testNewFieldsDefaultToOptimistic]' passed (0.018 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testParseBeforeMetadata]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testParseBeforeMetadata]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testParseBeforeMetadata]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testParseFullSnapshot]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testParseFullSnapshot]' passed (0.011 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testParseFullSnapshot]' passed (0.010 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testParsePaused]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testParsePaused]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testParsePaused]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testParseRejectsGarbage]' started.
 Test Case '-[VideoGrabTests.MagnetStatusTests testParseRejectsGarbage]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testParsesDiagCounters]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testParsesDiagCounters]' passed (0.000 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testParsesDiagCounters]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testParsesFullDiagnosticFields]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testParsesFullDiagnosticFields]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testParsesFullDiagnosticFields]' passed (0.004 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testParsesIdleStage]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testParsesIdleStage]' passed (0.045 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testParsesIdleStage]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testStreamable]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testStreamable]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testStreamable]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testTotalSize]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testTotalSize]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testTotalSize]' passed (0.002 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testUnknownStateFallsBack]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testUnknownStateFallsBack]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testUnknownStateFallsBack]' passed (0.002 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testWaitReasonEngineRejected]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testWaitReasonEngineRejected]' passed (0.000 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testWaitReasonEngineRejected]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testWaitReasonFetching]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testWaitReasonFetching]' passed (0.013 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testWaitReasonFetching]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testWaitReasonNoDht]' started.
 Test Case '-[VideoGrabTests.MagnetStatusTests testWaitReasonNoDht]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testWaitReasonNoPeers]' started.
 Test Case '-[VideoGrabTests.MagnetStatusTests testWaitReasonNoPeers]' passed (0.000 seconds).
-Test Suite 'MagnetStatusTests' passed at 2026-12-25 18:22:55.464.
-	 Executed 24 tests, with 0 failures (0 unexpected) in 0.087 (0.111) seconds
-Test Suite 'ScrubMathTests' started at 2026-12-25 18:22:55.464.
+Test Suite 'MagnetStatusTests' passed at 2026-12-26 04:30:13.968.
+	 Executed 24 tests, with 0 failures (0 unexpected) in 0.049 (0.380) seconds
+Test Suite 'ScrubMathTests' started at 2026-12-26 04:30:13.968.
 Test Case '-[VideoGrabTests.ScrubMathTests testClock]' started.
 Test Case '-[VideoGrabTests.ScrubMathTests testClock]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.ScrubMathTests testDecayed]' started.
-Test Case '-[VideoGrabTests.ScrubMathTests testDecayed]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.ScrubMathTests testDecayed]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.ScrubMathTests testInertiaStep]' started.
 Test Case '-[VideoGrabTests.ScrubMathTests testInertiaStep]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.ScrubMathTests testSecondsPerPoint]' started.
@@ -598,12 +600,12 @@ Test Case '-[VideoGrabTests.ScrubMathTests testSecondsPerPoint]' passed (0.000 s
 Test Case '-[VideoGrabTests.ScrubMathTests testShouldStop]' started.
 Test Case '-[VideoGrabTests.ScrubMathTests testShouldStop]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.ScrubMathTests testTarget]' started.
-Test Case '-[VideoGrabTests.ScrubMathTests testTarget]' passed (0.002 seconds).
-Test Suite 'ScrubMathTests' passed at 2026-12-25 18:22:55.613.
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.005 (0.149) seconds
-Test Suite 'ShortVideoParseTests' started at 2026-12-25 18:22:55.614.
+Test Case '-[VideoGrabTests.ScrubMathTests testTarget]' passed (0.000 seconds).
+Test Suite 'ScrubMathTests' passed at 2026-12-26 04:30:13.999.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.003 (0.031) seconds
+Test Suite 'ShortVideoParseTests' started at 2026-12-26 04:30:13.999.
 Test Case '-[VideoGrabTests.ShortVideoParseTests testDouyinFromRouterData]' started.
-Test Case '-[VideoGrabTests.ShortVideoParseTests testDouyinFromRouterData]' passed (0.007 seconds).
+Test Case '-[VideoGrabTests.ShortVideoParseTests testDouyinFromRouterData]' passed (0.004 seconds).
 Test Case '-[VideoGrabTests.ShortVideoParseTests testDouyinNoVideo]' started.
 Test Case '-[VideoGrabTests.ShortVideoParseTests testDouyinNoVideo]' passed (0.002 seconds).
 Test Case '-[VideoGrabTests.ShortVideoParseTests testDouyinRegexFallback]' started.
@@ -611,111 +613,111 @@ Test Case '-[VideoGrabTests.ShortVideoParseTests testDouyinRegexFallback]' passe
 Test Case '-[VideoGrabTests.ShortVideoParseTests testKwai]' started.
 Test Case '-[VideoGrabTests.ShortVideoParseTests testKwai]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.ShortVideoParseTests testKwaiNoVideo]' started.
-Test Case '-[VideoGrabTests.ShortVideoParseTests testKwaiNoVideo]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.ShortVideoParseTests testKwaiNoVideo]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.ShortVideoParseTests testLongID]' started.
-Test Case '-[VideoGrabTests.ShortVideoParseTests testLongID]' passed (0.692 seconds).
+Test Case '-[VideoGrabTests.ShortVideoParseTests testLongID]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.ShortVideoParseTests testUnescapeAndWatermark]' started.
-Test Case '-[VideoGrabTests.ShortVideoParseTests testUnescapeAndWatermark]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.ShortVideoParseTests testUnescapeAndWatermark]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.ShortVideoParseTests testXhs]' started.
 Test Case '-[VideoGrabTests.ShortVideoParseTests testXhs]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.ShortVideoParseTests testXhsNoVideo]' started.
 Test Case '-[VideoGrabTests.ShortVideoParseTests testXhsNoVideo]' passed (0.000 seconds).
-Test Suite 'ShortVideoParseTests' passed at 2026-12-25 18:22:56.325.
-	 Executed 9 tests, with 0 failures (0 unexpected) in 0.705 (0.711) seconds
-Test Suite 'SiteRulesTests' started at 2026-12-25 18:22:56.325.
+Test Suite 'ShortVideoParseTests' passed at 2026-12-26 04:30:14.188.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.009 (0.189) seconds
+Test Suite 'SiteRulesTests' started at 2026-12-26 04:30:14.188.
 Test Case '-[VideoGrabTests.SiteRulesTests testAddRejectsJunkAndDuplicates]' started.
-Test Case '-[VideoGrabTests.SiteRulesTests testAddRejectsJunkAndDuplicates]' passed (0.888 seconds).
+Test Case '-[VideoGrabTests.SiteRulesTests testAddRejectsJunkAndDuplicates]' passed (0.003 seconds).
 Test Case '-[VideoGrabTests.SiteRulesTests testEmptyListCleansNothing]' started.
 Test Case '-[VideoGrabTests.SiteRulesTests testEmptyListCleansNothing]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.SiteRulesTests testHitCoversSubdomainsButNotLookalikes]' started.
-Test Case '-[VideoGrabTests.SiteRulesTests testHitCoversSubdomainsButNotLookalikes]' passed (0.257 seconds).
+Test Case '-[VideoGrabTests.SiteRulesTests testHitCoversSubdomainsButNotLookalikes]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.SiteRulesTests testJsListEscapesAndJoins]' started.
-Test Case '-[VideoGrabTests.SiteRulesTests testJsListEscapesAndJoins]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.SiteRulesTests testJsListEscapesAndJoins]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.SiteRulesTests testNormalizeStripsSchemePathPortAndMobilePrefix]' started.
 Test Case '-[VideoGrabTests.SiteRulesTests testNormalizeStripsSchemePathPortAndMobilePrefix]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.SiteRulesTests testRemoveAndForgetAll]' started.
-Test Case '-[VideoGrabTests.SiteRulesTests testRemoveAndForgetAll]' passed (0.004 seconds).
-Test Suite 'SiteRulesTests' passed at 2026-12-25 18:22:58.199.
-	 Executed 6 tests, with 0 failures (0 unexpected) in 1.150 (1.874) seconds
-Test Suite 'UILayoutTests' started at 2026-12-25 18:22:58.199.
+Test Case '-[VideoGrabTests.SiteRulesTests testRemoveAndForgetAll]' passed (0.001 seconds).
+Test Suite 'SiteRulesTests' passed at 2026-12-26 04:30:14.250.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.007 (0.062) seconds
+Test Suite 'UILayoutTests' started at 2026-12-26 04:30:14.317.
 Test Case '-[VideoGrabTests.UILayoutTests testDefaultsAreClean]' started.
 Test Case '-[VideoGrabTests.UILayoutTests testDefaultsAreClean]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.UILayoutTests testEveryKeyHasLabel]' started.
-Test Case '-[VideoGrabTests.UILayoutTests testEveryKeyHasLabel]' passed (0.000 seconds).
+Test Case '-[VideoGrabTests.UILayoutTests testEveryKeyHasLabel]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.UILayoutTests testMoveBackwardLandsOnTargetPosition]' started.
-Test Case '-[VideoGrabTests.UILayoutTests testMoveBackwardLandsOnTargetPosition]' passed (0.078 seconds).
+Test Case '-[VideoGrabTests.UILayoutTests testMoveBackwardLandsOnTargetPosition]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.UILayoutTests testMoveForwardLandsOnTargetPosition]' started.
-Test Case '-[VideoGrabTests.UILayoutTests testMoveForwardLandsOnTargetPosition]' passed (0.003 seconds).
+Test Case '-[VideoGrabTests.UILayoutTests testMoveForwardLandsOnTargetPosition]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.UILayoutTests testMoveIsNoopForSameKey]' started.
-Test Case '-[VideoGrabTests.UILayoutTests testMoveIsNoopForSameKey]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.UILayoutTests testMoveIsNoopForSameKey]' passed (0.051 seconds).
 Test Case '-[VideoGrabTests.UILayoutTests testMoveToFirstAndLast]' started.
-Test Case '-[VideoGrabTests.UILayoutTests testMoveToFirstAndLast]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.UILayoutTests testMoveToFirstAndLast]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.UILayoutTests testMoveWithUnknownKeyStillReturnsLegalOrder]' started.
 Test Case '-[VideoGrabTests.UILayoutTests testMoveWithUnknownKeyStillReturnsLegalOrder]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.UILayoutTests testParseRepairsDirtyData]' started.
-Test Case '-[VideoGrabTests.UILayoutTests testParseRepairsDirtyData]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.UILayoutTests testParseRepairsDirtyData]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.UILayoutTests testRepeatedMovesNeverLoseOrDuplicateItems]' started.
 Test Case '-[VideoGrabTests.UILayoutTests testRepeatedMovesNeverLoseOrDuplicateItems]' passed (0.002 seconds).
-Test Suite 'UILayoutTests' passed at 2026-12-25 18:23:00.070.
-	 Executed 9 tests, with 0 failures (0 unexpected) in 0.089 (1.871) seconds
-Test Suite 'UserScriptTests' started at 2026-12-25 18:23:00.070.
+Test Suite 'UILayoutTests' passed at 2026-12-26 04:30:14.378.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.059 (0.062) seconds
+Test Suite 'UserScriptTests' started at 2026-12-26 04:30:14.379.
 Test Case '-[VideoGrabTests.UserScriptTests testGlob]' started.
-Test Case '-[VideoGrabTests.UserScriptTests testGlob]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.UserScriptTests testGlob]' passed (0.006 seconds).
 Test Case '-[VideoGrabTests.UserScriptTests testLooksValid]' started.
-Test Case '-[VideoGrabTests.UserScriptTests testLooksValid]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.UserScriptTests testLooksValid]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.UserScriptTests testMatchEverywhere]' started.
-Test Case '-[VideoGrabTests.UserScriptTests testMatchEverywhere]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.UserScriptTests testMatchEverywhere]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.UserScriptTests testMatchHostExactDoesNotCoverSubdomain]' started.
-Test Case '-[VideoGrabTests.UserScriptTests testMatchHostExactDoesNotCoverSubdomain]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.UserScriptTests testMatchHostExactDoesNotCoverSubdomain]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.UserScriptTests testMatchIsCaseInsensitiveOnHostAndScheme]' started.
-Test Case '-[VideoGrabTests.UserScriptTests testMatchIsCaseInsensitiveOnHostAndScheme]' passed (0.006 seconds).
+Test Case '-[VideoGrabTests.UserScriptTests testMatchIsCaseInsensitiveOnHostAndScheme]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.UserScriptTests testMatchPathAndQuery]' started.
-Test Case '-[VideoGrabTests.UserScriptTests testMatchPathAndQuery]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.UserScriptTests testMatchPathAndQuery]' passed (0.039 seconds).
 Test Case '-[VideoGrabTests.UserScriptTests testMatchSchemeMustAgree]' started.
-Test Case '-[VideoGrabTests.UserScriptTests testMatchSchemeMustAgree]' passed (1.375 seconds).
+Test Case '-[VideoGrabTests.UserScriptTests testMatchSchemeMustAgree]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.UserScriptTests testMatchWildcardHostCoversSelfAndSubdomain]' started.
-Test Case '-[VideoGrabTests.UserScriptTests testMatchWildcardHostCoversSelfAndSubdomain]' passed (0.000 seconds).
+Test Case '-[VideoGrabTests.UserScriptTests testMatchWildcardHostCoversSelfAndSubdomain]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.UserScriptTests testParseAllowsMultipleMatchesAndMissingName]' started.
-Test Case '-[VideoGrabTests.UserScriptTests testParseAllowsMultipleMatchesAndMissingName]' passed (0.000 seconds).
+Test Case '-[VideoGrabTests.UserScriptTests testParseAllowsMultipleMatchesAndMissingName]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.UserScriptTests testParseStandardHeader]' started.
-Test Case '-[VideoGrabTests.UserScriptTests testParseStandardHeader]' passed (0.000 seconds).
+Test Case '-[VideoGrabTests.UserScriptTests testParseStandardHeader]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.UserScriptTests testParseStopsAtRealCode]' started.
-Test Case '-[VideoGrabTests.UserScriptTests testParseStopsAtRealCode]' passed (0.000 seconds).
+Test Case '-[VideoGrabTests.UserScriptTests testParseStopsAtRealCode]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.UserScriptTests testParseToleratesCrlfBomAndCase]' started.
-Test Case '-[VideoGrabTests.UserScriptTests testParseToleratesCrlfBomAndCase]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.UserScriptTests testParseToleratesCrlfBomAndCase]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.UserScriptTests testScopeText]' started.
-Test Case '-[VideoGrabTests.UserScriptTests testScopeText]' passed (0.001 seconds).
-Test Suite 'UserScriptTests' passed at 2026-12-25 18:23:02.817.
-	 Executed 13 tests, with 0 failures (0 unexpected) in 1.390 (2.747) seconds
-Test Suite 'VideoGrabTests.xctest' passed at 2026-12-25 18:23:02.818.
-	 Executed 145 tests, with 0 failures (0 unexpected) in 3.860 (8.041) seconds
-Test Suite 'All tests' passed at 2026-12-25 18:23:02.819.
-	 Executed 145 tests, with 0 failures (0 unexpected) in 3.860 (8.042) seconds
-2026-12-25 18:23:17.389 xcodebuild[1510:7020] [MT] IDETestOperationsObserverDebug: 83.174 elapsed -- Testing started completed.
-2026-12-25 18:23:17.389 xcodebuild[1510:7020] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-25 18:23:17.389 xcodebuild[1510:7020] [MT] IDETestOperationsObserverDebug: 83.174 sec, +83.174 sec -- end
+Test Case '-[VideoGrabTests.UserScriptTests testScopeText]' passed (0.000 seconds).
+Test Suite 'UserScriptTests' passed at 2026-12-26 04:30:14.469.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.052 (0.090) seconds
+Test Suite 'VideoGrabTests.xctest' passed at 2026-12-26 04:30:14.469.
+	 Executed 145 tests, with 0 failures (0 unexpected) in 0.783 (2.517) seconds
+Test Suite 'All tests' passed at 2026-12-26 04:30:14.469.
+	 Executed 145 tests, with 0 failures (0 unexpected) in 0.783 (2.518) seconds
+2026-12-26 04:30:15.468 xcodebuild[1621:7530] [MT] IDETestOperationsObserverDebug: 60.564 elapsed -- Testing started completed.
+2026-12-26 04:30:15.468 xcodebuild[1621:7530] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 04:30:15.468 xcodebuild[1621:7530] [MT] IDETestOperationsObserverDebug: 60.564 sec, +60.564 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Logs/Test/Test-VideoGrabTests-2026.12.25_18-21-33-+0000.xcresult
+	/Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Logs/Test/Test-VideoGrabTests-2026.12.26_04-28-50-+0000.xcresult
 
 ** TEST SUCCEEDED **
 
 Testing started
 Command line invocation:
-    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild -project VideoGrab.xcodeproj -scheme VideoGrab -sdk iphoneos -configuration Release -derivedDataPath build MARKETING_VERSION=1.0.278 CURRENT_PROJECT_VERSION=278 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= CODE_SIGN_ENTITLEMENTS= build
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild -project VideoGrab.xcodeproj -scheme VideoGrab -sdk iphoneos -configuration Release -derivedDataPath build MARKETING_VERSION=1.0.279 CURRENT_PROJECT_VERSION=279 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= CODE_SIGN_ENTITLEMENTS= build
 
 Build settings from command line:
     CODE_SIGN_ENTITLEMENTS = 
     CODE_SIGN_IDENTITY = 
     CODE_SIGNING_ALLOWED = NO
     CODE_SIGNING_REQUIRED = NO
-    CURRENT_PROJECT_VERSION = 278
-    MARKETING_VERSION = 1.0.278
+    CURRENT_PROJECT_VERSION = 279
+    MARKETING_VERSION = 1.0.279
     SDKROOT = iphoneos18.5
 
 --- xcodebuild: WARNING: Using the first of multiple matching destinations:
 { platform:iOS, id:dvtdevice-DVTiPhonePlaceholder-iphoneos:placeholder, name:Any iOS Device }
-{ platform:macOS, arch:arm64, variant:Designed for [iPad,iPhone], id:7d948097408257dd1cbbd5792b9f3cb87df5dab4, name:My Mac }
+{ platform:macOS, arch:arm64, variant:Designed for [iPad,iPhone], id:1ae48b7e402d79fd8f7b246cf80d98cc664a8ce6, name:My Mac }
 { platform:iOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-iphonesimulator:placeholder, name:Any iOS Simulator Device }
 note: Using codesigning identity override: 
 ComputePackagePrebuildTargetDependencyGraph
@@ -737,9 +739,9 @@ GatherProvisioningInputs
 
 CreateBuildDescription
 
-ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -x objective-c -c /dev/null
-
 ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -x objective-c -c /dev/null
 
 ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/VideoGrabber66/VideoGrabber66/app/Assets.xcassets
 
@@ -751,8 +753,8 @@ ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/X
 
 ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -x c -c /dev/null
 
-Build description signature: 9372ef563280319ce96b4e05be91e2fd
-Build description path: /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/XCBuildData/9372ef563280319ce96b4e05be91e2fd.xcbuilddata
+Build description signature: 9f4fdea480640987b6b81a1d63e417db
+Build description path: /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/XCBuildData/9f4fdea480640987b6b81a1d63e417db.xcbuilddata
 ClangStatCache /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk /Users/runner/work/VideoGrabber66/VideoGrabber66/build/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrab.xcodeproj
     /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -o /Users/runner/work/VideoGrabber66/VideoGrabber66/build/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache
@@ -765,13 +767,13 @@ CreateBuildDirectory /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Buil
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrab.xcodeproj
     builtin-create-build-directory /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex
 
-WriteAuxiliaryFile /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab-2e91a3cc58ae150ef7bd13b9cb139139-VFS-iphoneos/all-product-headers.yaml
-    cd /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrab.xcodeproj
-    write-file /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab-2e91a3cc58ae150ef7bd13b9cb139139-VFS-iphoneos/all-product-headers.yaml
-
 CreateBuildDirectory /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Products/Release-iphoneos
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrab.xcodeproj
     builtin-create-build-directory /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Products/Release-iphoneos
+
+WriteAuxiliaryFile /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab-2e91a3cc58ae150ef7bd13b9cb139139-VFS-iphoneos/all-product-headers.yaml
+    cd /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrab.xcodeproj
+    write-file /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab-2e91a3cc58ae150ef7bd13b9cb139139-VFS-iphoneos/all-product-headers.yaml
 
 CreateBuildDirectory /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrab.xcodeproj
@@ -1100,55 +1102,55 @@ import AVFoundation
 LinkAssetCatalog /Users/runner/work/VideoGrabber66/VideoGrabber66/app/Assets.xcassets (in target 'VideoGrab' from project 'VideoGrab')
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     builtin-linkAssetCatalog --thinned /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Products/Release-iphoneos/VideoGrab.app --plist-output /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab.build/assetcatalog_generated_info.plist
-note: Emplaced /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Products/Release-iphoneos/VideoGrab.app/AppIcon60x60@2x.png (in target 'VideoGrab' from project 'VideoGrab')
 note: Emplaced /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Products/Release-iphoneos/VideoGrab.app/AppIcon76x76@2x~ipad.png (in target 'VideoGrab' from project 'VideoGrab')
 note: Emplaced /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Products/Release-iphoneos/VideoGrab.app/Assets.car (in target 'VideoGrab' from project 'VideoGrab')
+note: Emplaced /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Products/Release-iphoneos/VideoGrab.app/AppIcon60x60@2x.png (in target 'VideoGrab' from project 'VideoGrab')
 
 ProcessInfoPlistFile /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Products/Release-iphoneos/VideoGrab.app/Info.plist /Users/runner/work/VideoGrabber66/VideoGrabber66/app/Info.plist (in target 'VideoGrab' from project 'VideoGrab')
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
-    builtin-infoPlistUtility /Users/runner/w
+    builtin-infoPlistUtility /Users/runner
 === (中间省略) ===
 
 testAlternateIDsAreExactly01To20]' passed (0.004 seconds).
 Test Case '-[VideoGrabTests.AppIconCatalogTests testFirstIsDefault]' started.
-Test Case '-[VideoGrabTests.AppIconCatalogTests testFirstIsDefault]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.AppIconCatalogTests testFirstIsDefault]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.AppIconCatalogTests testHueTitlesCount]' started.
-Test Case '-[VideoGrabTests.AppIconCatalogTests testHueTitlesCount]' passed (0.000 seconds).
+Test Case '-[VideoGrabTests.AppIconCatalogTests testHueTitlesCount]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.AppIconCatalogTests testListKeysAreUnique]' started.
-Test Case '-[VideoGrabTests.AppIconCatalogTests testListKeysAreUnique]' passed (0.000 seconds).
+Test Case '-[VideoGrabTests.AppIconCatalogTests testListKeysAreUnique]' passed (0.002 seconds).
 Test Case '-[VideoGrabTests.AppIconCatalogTests testOddIndexesAreDarkVariants]' started.
-Test Case '-[VideoGrabTests.AppIconCatalogTests testOddIndexesAreDarkVariants]' passed (0.003 seconds).
+Test Case '-[VideoGrabTests.AppIconCatalogTests testOddIndexesAreDarkVariants]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.AppIconCatalogTests testPreviewNameMatchesID]' started.
-Test Case '-[VideoGrabTests.AppIconCatalogTests testPreviewNameMatchesID]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.AppIconCatalogTests testPreviewNameMatchesID]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.AppIconCatalogTests testTitlesUniqueAndNotEmpty]' started.
 Test Case '-[VideoGrabTests.AppIconCatalogTests testTitlesUniqueAndNotEmpty]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.AppIconCatalogTests testTotalCount]' started.
-Test Case '-[VideoGrabTests.AppIconCatalogTests testTotalCount]' passed (0.001 seconds).
-Test Suite 'AppIconCatalogTests' passed at 2026-12-25 18:22:54.796.
-	 Executed 8 tests, with 0 failures (0 unexpected) in 0.014 (0.019) seconds
-Test Suite 'BiliParseTests' started at 2026-12-25 18:22:54.797.
+Test Case '-[VideoGrabTests.AppIconCatalogTests testTotalCount]' passed (0.000 seconds).
+Test Suite 'AppIconCatalogTests' passed at 2026-12-26 04:30:11.977.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.011 (0.025) seconds
+Test Suite 'BiliParseTests' started at 2026-12-26 04:30:12.074.
 Test Case '-[VideoGrabTests.BiliParseTests testAIDRecognition]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testAIDRecognition]' passed (0.016 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testAIDRecognition]' passed (0.002 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testAllQualitiesGroupsAndSorts]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testAllQualitiesGroupsAndSorts]' passed (0.004 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testAllQualitiesGroupsAndSorts]' passed (0.003 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testAllQualitiesNilWithoutDash]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testAllQualitiesNilWithoutDash]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testAllQualitiesNilWithoutDash]' passed (0.002 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testBVIDRecognition]' started.
 Test Case '-[VideoGrabTests.BiliParseTests testBVIDRecognition]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testFileNameStem]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testFileNameStem]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testFileNameStem]' passed (0.002 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testImgSubKeysFromNotLoggedInNav]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testImgSubKeysFromNotLoggedInNav]' passed (0.014 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testImgSubKeysFromNotLoggedInNav]' passed (0.085 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testImgSubKeysRejectsGarbage]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testImgSubKeysRejectsGarbage]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testImgSubKeysRejectsGarbage]' passed (0.002 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testMixinKeyRejectsShortKeys]' started.
 Test Case '-[VideoGrabTests.BiliParseTests testMixinKeyRejectsShortKeys]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testNoStreamReasonClassifies]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testNoStreamReasonClassifies]' passed (0.006 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testNoStreamReasonClassifies]' passed (0.005 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testPageParsing]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testPageParsing]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testPageParsing]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testPickAudioPrefersMp4a]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testPickAudioPrefersMp4a]' passed (0.157 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testPickAudioPrefersMp4a]' passed (0.221 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testPickVideoPrefersAVCWithinTopQuality]' started.
 Test Case '-[VideoGrabTests.BiliParseTests testPickVideoPrefersAVCWithinTopQuality]' passed (0.002 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testPickVideoTakesHighestQuality]' started.
@@ -1156,51 +1158,51 @@ Test Case '-[VideoGrabTests.BiliParseTests testPickVideoTakesHighestQuality]' pa
 Test Case '-[VideoGrabTests.BiliParseTests testPlatformRecognition]' started.
 Test Case '-[VideoGrabTests.BiliParseTests testPlatformRecognition]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testQualityName]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testQualityName]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testQualityName]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testRefPrefersBVID]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testRefPrefersBVID]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testRefPrefersBVID]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testStreamsFallbackToDurl]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testStreamsFallbackToDurl]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testStreamsFallbackToDurl]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testStreamsFromDASH]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testStreamsFromDASH]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testStreamsFromDASH]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testStreamsRejectsEmpty]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testStreamsRejectsEmpty]' passed (0.003 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testStreamsRejectsEmpty]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testVideoInfoPicksPageCID]' started.
 Test Case '-[VideoGrabTests.BiliParseTests testVideoInfoPicksPageCID]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testVideoInfoRejectsNoCID]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testVideoInfoRejectsNoCID]' passed (0.000 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testVideoInfoRejectsNoCID]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testWbiQueryEncodesChineseAndSpace]' started.
 Test Case '-[VideoGrabTests.BiliParseTests testWbiQueryEncodesChineseAndSpace]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testWbiQueryFiltersForbiddenChars]' started.
 Test Case '-[VideoGrabTests.BiliParseTests testWbiQueryFiltersForbiddenChars]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testWbiQueryMatchesReferenceCase1]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testWbiQueryMatchesReferenceCase1]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.BiliParseTests testWbiQueryMatchesReferenceCase1]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BiliParseTests testWbiQuerySingleParam]' started.
-Test Case '-[VideoGrabTests.BiliParseTests testWbiQuerySingleParam]' passed (0.001 seconds).
-Test Suite 'BiliParseTests' passed at 2026-12-25 18:22:55.046.
-	 Executed 25 tests, with 0 failures (0 unexpected) in 0.225 (0.249) seconds
-Test Suite 'BlockListTests' started at 2026-12-25 18:22:55.046.
+Test Case '-[VideoGrabTests.BiliParseTests testWbiQuerySingleParam]' passed (0.052 seconds).
+Test Suite 'BiliParseTests' passed at 2026-12-26 04:30:12.789.
+	 Executed 25 tests, with 0 failures (0 unexpected) in 0.387 (0.715) seconds
+Test Suite 'BlockListTests' started at 2026-12-26 04:30:12.789.
 Test Case '-[VideoGrabTests.BlockListTests testAddingWWWHostCoversTheBareOne]' started.
-Test Case '-[VideoGrabTests.BlockListTests testAddingWWWHostCoversTheBareOne]' passed (0.004 seconds).
+Test Case '-[VideoGrabTests.BlockListTests testAddingWWWHostCoversTheBareOne]' passed (0.002 seconds).
 Test Case '-[VideoGrabTests.BlockListTests testAddIsIdempotentAndRemovable]' started.
 Test Case '-[VideoGrabTests.BlockListTests testAddIsIdempotentAndRemovable]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BlockListTests testAddRejectsGarbage]' started.
-Test Case '-[VideoGrabTests.BlockListTests testAddRejectsGarbage]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.BlockListTests testAddRejectsGarbage]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.BlockListTests testBlocksByURLString]' started.
-Test Case '-[VideoGrabTests.BlockListTests testBlocksByURLString]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.BlockListTests testBlocksByURLString]' passed (0.025 seconds).
 Test Case '-[VideoGrabTests.BlockListTests testHitDoesNotMatchLookalikeDomain]' started.
-Test Case '-[VideoGrabTests.BlockListTests testHitDoesNotMatchLookalikeDomain]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.BlockListTests testHitDoesNotMatchLookalikeDomain]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BlockListTests testHitMatchesSelfAndSubdomains]' started.
-Test Case '-[VideoGrabTests.BlockListTests testHitMatchesSelfAndSubdomains]' passed (0.003 seconds).
+Test Case '-[VideoGrabTests.BlockListTests testHitMatchesSelfAndSubdomains]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.BlockListTests testNormalizeRejectsGarbage]' started.
-Test Case '-[VideoGrabTests.BlockListTests testNormalizeRejectsGarbage]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.BlockListTests testNormalizeRejectsGarbage]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.BlockListTests testNormalizeStripsSchemePathPortAndWWW]' started.
-Test Case '-[VideoGrabTests.BlockListTests testNormalizeStripsSchemePathPortAndWWW]' passed (0.001 seconds).
-Test Suite 'BlockListTests' passed at 2026-12-25 18:22:55.062.
-	 Executed 8 tests, with 0 failures (0 unexpected) in 0.015 (0.017) seconds
-Test Suite 'CompressPlanTests' started at 2026-12-25 18:22:55.063.
+Test Case '-[VideoGrabTests.BlockListTests testNormalizeStripsSchemePathPortAndWWW]' passed (0.000 seconds).
+Test Suite 'BlockListTests' passed at 2026-12-26 04:30:12.824.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.032 (0.035) seconds
+Test Suite 'CompressPlanTests' started at 2026-12-26 04:30:12.825.
 Test Case '-[VideoGrabTests.CompressPlanTests testEtaText]' started.
-Test Case '-[VideoGrabTests.CompressPlanTests testEtaText]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.CompressPlanTests testEtaText]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.CompressPlanTests testEveryRatioIsBelowOne]' started.
 Test Case '-[VideoGrabTests.CompressPlanTests testEveryRatioIsBelowOne]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.CompressPlanTests testFitShrinksOnlyAndKeepsEvenNumbers]' started.
@@ -1208,11 +1210,11 @@ Test Case '-[VideoGrabTests.CompressPlanTests testFitShrinksOnlyAndKeepsEvenNumb
 Test Case '-[VideoGrabTests.CompressPlanTests testNoTierEverGrowsTheFile]' started.
 Test Case '-[VideoGrabTests.CompressPlanTests testNoTierEverGrowsTheFile]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.CompressPlanTests testPhotoEstimatesAlwaysShrink]' started.
-Test Case '-[VideoGrabTests.CompressPlanTests testPhotoEstimatesAlwaysShrink]' passed (0.000 seconds).
+Test Case '-[VideoGrabTests.CompressPlanTests testPhotoEstimatesAlwaysShrink]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.CompressPlanTests testQueueCapIsTwenty]' started.
-Test Case '-[VideoGrabTests.CompressPlanTests testQueueCapIsTwenty]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.CompressPlanTests testQueueCapIsTwenty]' passed (0.039 seconds).
 Test Case '-[VideoGrabTests.CompressPlanTests testQueueRunsOneAtATimeAndInOrder]' started.
-Test Case '-[VideoGrabTests.CompressPlanTests testQueueRunsOneAtATimeAndInOrder]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.CompressPlanTests testQueueRunsOneAtATimeAndInOrder]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.CompressPlanTests testRealCase496MBMatchesTheHandoffTable]' started.
 Test Case '-[VideoGrabTests.CompressPlanTests testRealCase496MBMatchesTheHandoffTable]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.CompressPlanTests testSpaceNeededLeavesAMargin]' started.
@@ -1220,68 +1222,68 @@ Test Case '-[VideoGrabTests.CompressPlanTests testSpaceNeededLeavesAMargin]' pas
 Test Case '-[VideoGrabTests.CompressPlanTests testTargetBitrateNeverExceedsCeiling]' started.
 Test Case '-[VideoGrabTests.CompressPlanTests testTargetBitrateNeverExceedsCeiling]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.CompressPlanTests testUnknownSourceInfoYieldsZeroNotASilentSkip]' started.
-Test Case '-[VideoGrabTests.CompressPlanTests testUnknownSourceInfoYieldsZeroNotASilentSkip]' passed (0.000 seconds).
-Test Suite 'CompressPlanTests' passed at 2026-12-25 18:22:55.072.
-	 Executed 11 tests, with 0 failures (0 unexpected) in 0.007 (0.010) seconds
-Test Suite 'LinkTextTests' started at 2026-12-25 18:22:55.073.
+Test Case '-[VideoGrabTests.CompressPlanTests testUnknownSourceInfoYieldsZeroNotASilentSkip]' passed (0.001 seconds).
+Test Suite 'CompressPlanTests' passed at 2026-12-26 04:30:13.027.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.045 (0.202) seconds
+Test Suite 'LinkTextTests' started at 2026-12-26 04:30:13.027.
 Test Case '-[VideoGrabTests.LinkTextTests testBareDomain]' started.
 Test Case '-[VideoGrabTests.LinkTextTests testBareDomain]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.LinkTextTests testBareDomainDoesNotSwallowSentences]' started.
-Test Case '-[VideoGrabTests.LinkTextTests testBareDomainDoesNotSwallowSentences]' passed (0.003 seconds).
+Test Case '-[VideoGrabTests.LinkTextTests testBareDomainDoesNotSwallowSentences]' passed (0.002 seconds).
 Test Case '-[VideoGrabTests.LinkTextTests testBiliKinds]' started.
 Test Case '-[VideoGrabTests.LinkTextTests testBiliKinds]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.LinkTextTests testExtractsBiliShareText]' started.
 Test Case '-[VideoGrabTests.LinkTextTests testExtractsBiliShareText]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.LinkTextTests testHintIsNonEmpty]' started.
-Test Case '-[VideoGrabTests.LinkTextTests testHintIsNonEmpty]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.LinkTextTests testHintIsNonEmpty]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.LinkTextTests testMagnet]' started.
-Test Case '-[VideoGrabTests.LinkTextTests testMagnet]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.LinkTextTests testMagnet]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.LinkTextTests testMagnetWithFullWidthPunctuation]' started.
-Test Case '-[VideoGrabTests.LinkTextTests testMagnetWithFullWidthPunctuation]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.LinkTextTests testMagnetWithFullWidthPunctuation]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.LinkTextTests testNormalizedReturnsCleanLink]' started.
-Test Case '-[VideoGrabTests.LinkTextTests testNormalizedReturnsCleanLink]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.LinkTextTests testNormalizedReturnsCleanLink]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.LinkTextTests testOtherPlatforms]' started.
 Test Case '-[VideoGrabTests.LinkTextTests testOtherPlatforms]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.LinkTextTests testRejectsLookalikeDomains]' started.
-Test Case '-[VideoGrabTests.LinkTextTests testRejectsLookalikeDomains]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.LinkTextTests testRejectsLookalikeDomains]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.LinkTextTests testRejectsPlainText]' started.
 Test Case '-[VideoGrabTests.LinkTextTests testRejectsPlainText]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.LinkTextTests testShortLinkIsRecognizedEvenWithoutBVID]' started.
 Test Case '-[VideoGrabTests.LinkTextTests testShortLinkIsRecognizedEvenWithoutBVID]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.LinkTextTests testStopsAtChineseAfterLink]' started.
-Test Case '-[VideoGrabTests.LinkTextTests testStopsAtChineseAfterLink]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.LinkTextTests testStopsAtChineseAfterLink]' passed (0.048 seconds).
 Test Case '-[VideoGrabTests.LinkTextTests testTrimsTrailingPunctuation]' started.
-Test Case '-[VideoGrabTests.LinkTextTests testTrimsTrailingPunctuation]' passed (0.001 seconds).
-Test Suite 'LinkTextTests' passed at 2026-12-25 18:22:55.097.
-	 Executed 14 tests, with 0 failures (0 unexpected) in 0.017 (0.025) seconds
-Test Suite 'LogicTests' started at 2026-12-25 18:22:55.098.
+Test Case '-[VideoGrabTests.LinkTextTests testTrimsTrailingPunctuation]' passed (0.000 seconds).
+Test Suite 'LinkTextTests' passed at 2026-12-26 04:30:13.293.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.058 (0.266) seconds
+Test Suite 'LogicTests' started at 2026-12-26 04:30:13.293.
 Test Case '-[VideoGrabTests.LogicTests testAnchorCandidatesComeFromRequestURLDeepestFirst]' started.
-Test Case '-[VideoGrabTests.LogicTests testAnchorCandidatesComeFromRequestURLDeepestFirst]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.LogicTests testAnchorCandidatesComeFromRequestURLDeepestFirst]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.LogicTests testAnchorGivesUpWhenItCannotTellTwoPilesApart]' started.
-Test Case '-[VideoGrabTests.LogicTests testAnchorGivesUpWhenItCannotTellTwoPilesApart]' passed (0.003 seconds).
+Test Case '-[VideoGrabTests.LogicTests testAnchorGivesUpWhenItCannotTellTwoPilesApart]' passed (0.002 seconds).
 Test Case '-[VideoGrabTests.LogicTests testAnchorGivesUpWhenNothingMatches]' started.
 Test Case '-[VideoGrabTests.LogicTests testAnchorGivesUpWhenNothingMatches]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.LogicTests testAnchorPicksRealSection]' started.
-Test Case '-[VideoGrabTests.LogicTests testAnchorPicksRealSection]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.LogicTests testAnchorPicksRealSection]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.LogicTests testParseThreeKeyPlaylist]' started.
-Test Case '-[VideoGrabTests.LogicTests testParseThreeKeyPlaylist]' passed (0.011 seconds).
+Test Case '-[VideoGrabTests.LogicTests testParseThreeKeyPlaylist]' passed (0.005 seconds).
 Test Case '-[VideoGrabTests.LogicTests testResolveLeavesAbsoluteAlone]' started.
-Test Case '-[VideoGrabTests.LogicTests testResolveLeavesAbsoluteAlone]' passed (0.061 seconds).
+Test Case '-[VideoGrabTests.LogicTests testResolveLeavesAbsoluteAlone]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.LogicTests testResolveRelative]' started.
-Test Case '-[VideoGrabTests.LogicTests testResolveRelative]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.LogicTests testResolveRelative]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.LogicTests testSanitizeEncodesBrokenPercent]' started.
-Test Case '-[VideoGrabTests.LogicTests testSanitizeEncodesBrokenPercent]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.LogicTests testSanitizeEncodesBrokenPercent]' passed (0.060 seconds).
 Test Case '-[VideoGrabTests.LogicTests testSanitizeEncodesChineseAndSpace]' started.
-Test Case '-[VideoGrabTests.LogicTests testSanitizeEncodesChineseAndSpace]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.LogicTests testSanitizeEncodesChineseAndSpace]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.LogicTests testSanitizeEncodesHash]' started.
-Test Case '-[VideoGrabTests.LogicTests testSanitizeEncodesHash]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.LogicTests testSanitizeEncodesHash]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.LogicTests testSanitizeKeepsGoodURLUntouched]' started.
-Test Case '-[VideoGrabTests.LogicTests testSanitizeKeepsGoodURLUntouched]' passed (0.073 seconds).
+Test Case '-[VideoGrabTests.LogicTests testSanitizeKeepsGoodURLUntouched]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.LogicTests testSanitizeKeepsQueryMark]' started.
 Test Case '-[VideoGrabTests.LogicTests testSanitizeKeepsQueryMark]' passed (0.000 seconds).
-Test Suite 'LogicTests' passed at 2026-12-25 18:22:55.353.
-	 Executed 12 tests, with 0 failures (0 unexpected) in 0.157 (0.256) seconds
-Test Suite 'MagnetStatusTests' started at 2026-12-25 18:22:55.353.
+Test Suite 'LogicTests' passed at 2026-12-26 04:30:13.423.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.071 (0.130) seconds
+Test Suite 'MagnetStatusTests' started at 2026-12-26 04:30:13.587.
 Test Case '-[VideoGrabTests.MagnetStatusTests testDefaultSelectionEmpty]' started.
 Test Case '-[VideoGrabTests.MagnetStatusTests testDefaultSelectionEmpty]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testDefaultSelectionFallsBackToBiggest]' started.
@@ -1293,50 +1295,50 @@ Test Case '-[VideoGrabTests.MagnetStatusTests testEmptyFileListIsTreatedAsNoMeta
 Test Case '-[VideoGrabTests.MagnetStatusTests testFileKindByExtension]' started.
 Test Case '-[VideoGrabTests.MagnetStatusTests testFileKindByExtension]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testFileNameIsBasename]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testFileNameIsBasename]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testFileNameIsBasename]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testFileProgress]' started.
 Test Case '-[VideoGrabTests.MagnetStatusTests testFileProgress]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testHumanRate]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testHumanRate]' passed (0.004 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testHumanRate]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testHumanSize]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testHumanSize]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testHumanSize]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testNewFieldsDefaultToOptimistic]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testNewFieldsDefaultToOptimistic]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testNewFieldsDefaultToOptimistic]' passed (0.018 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testParseBeforeMetadata]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testParseBeforeMetadata]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testParseBeforeMetadata]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testParseFullSnapshot]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testParseFullSnapshot]' passed (0.011 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testParseFullSnapshot]' passed (0.010 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testParsePaused]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testParsePaused]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testParsePaused]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testParseRejectsGarbage]' started.
 Test Case '-[VideoGrabTests.MagnetStatusTests testParseRejectsGarbage]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testParsesDiagCounters]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testParsesDiagCounters]' passed (0.000 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testParsesDiagCounters]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testParsesFullDiagnosticFields]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testParsesFullDiagnosticFields]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testParsesFullDiagnosticFields]' passed (0.004 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testParsesIdleStage]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testParsesIdleStage]' passed (0.045 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testParsesIdleStage]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testStreamable]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testStreamable]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testStreamable]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testTotalSize]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testTotalSize]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testTotalSize]' passed (0.002 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testUnknownStateFallsBack]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testUnknownStateFallsBack]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testUnknownStateFallsBack]' passed (0.002 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testWaitReasonEngineRejected]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testWaitReasonEngineRejected]' passed (0.000 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testWaitReasonEngineRejected]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testWaitReasonFetching]' started.
-Test Case '-[VideoGrabTests.MagnetStatusTests testWaitReasonFetching]' passed (0.013 seconds).
+Test Case '-[VideoGrabTests.MagnetStatusTests testWaitReasonFetching]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testWaitReasonNoDht]' started.
 Test Case '-[VideoGrabTests.MagnetStatusTests testWaitReasonNoDht]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.MagnetStatusTests testWaitReasonNoPeers]' started.
 Test Case '-[VideoGrabTests.MagnetStatusTests testWaitReasonNoPeers]' passed (0.000 seconds).
-Test Suite 'MagnetStatusTests' passed at 2026-12-25 18:22:55.464.
-	 Executed 24 tests, with 0 failures (0 unexpected) in 0.087 (0.111) seconds
-Test Suite 'ScrubMathTests' started at 2026-12-25 18:22:55.464.
+Test Suite 'MagnetStatusTests' passed at 2026-12-26 04:30:13.968.
+	 Executed 24 tests, with 0 failures (0 unexpected) in 0.049 (0.380) seconds
+Test Suite 'ScrubMathTests' started at 2026-12-26 04:30:13.968.
 Test Case '-[VideoGrabTests.ScrubMathTests testClock]' started.
 Test Case '-[VideoGrabTests.ScrubMathTests testClock]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.ScrubMathTests testDecayed]' started.
-Test Case '-[VideoGrabTests.ScrubMathTests testDecayed]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.ScrubMathTests testDecayed]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.ScrubMathTests testInertiaStep]' started.
 Test Case '-[VideoGrabTests.ScrubMathTests testInertiaStep]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.ScrubMathTests testSecondsPerPoint]' started.
@@ -1344,12 +1346,12 @@ Test Case '-[VideoGrabTests.ScrubMathTests testSecondsPerPoint]' passed (0.000 s
 Test Case '-[VideoGrabTests.ScrubMathTests testShouldStop]' started.
 Test Case '-[VideoGrabTests.ScrubMathTests testShouldStop]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.ScrubMathTests testTarget]' started.
-Test Case '-[VideoGrabTests.ScrubMathTests testTarget]' passed (0.002 seconds).
-Test Suite 'ScrubMathTests' passed at 2026-12-25 18:22:55.613.
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.005 (0.149) seconds
-Test Suite 'ShortVideoParseTests' started at 2026-12-25 18:22:55.614.
+Test Case '-[VideoGrabTests.ScrubMathTests testTarget]' passed (0.000 seconds).
+Test Suite 'ScrubMathTests' passed at 2026-12-26 04:30:13.999.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.003 (0.031) seconds
+Test Suite 'ShortVideoParseTests' started at 2026-12-26 04:30:13.999.
 Test Case '-[VideoGrabTests.ShortVideoParseTests testDouyinFromRouterData]' started.
-Test Case '-[VideoGrabTests.ShortVideoParseTests testDouyinFromRouterData]' passed (0.007 seconds).
+Test Case '-[VideoGrabTests.ShortVideoParseTests testDouyinFromRouterData]' passed (0.004 seconds).
 Test Case '-[VideoGrabTests.ShortVideoParseTests testDouyinNoVideo]' started.
 Test Case '-[VideoGrabTests.ShortVideoParseTests testDouyinNoVideo]' passed (0.002 seconds).
 Test Case '-[VideoGrabTests.ShortVideoParseTests testDouyinRegexFallback]' started.
@@ -1357,111 +1359,111 @@ Test Case '-[VideoGrabTests.ShortVideoParseTests testDouyinRegexFallback]' passe
 Test Case '-[VideoGrabTests.ShortVideoParseTests testKwai]' started.
 Test Case '-[VideoGrabTests.ShortVideoParseTests testKwai]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.ShortVideoParseTests testKwaiNoVideo]' started.
-Test Case '-[VideoGrabTests.ShortVideoParseTests testKwaiNoVideo]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.ShortVideoParseTests testKwaiNoVideo]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.ShortVideoParseTests testLongID]' started.
-Test Case '-[VideoGrabTests.ShortVideoParseTests testLongID]' passed (0.692 seconds).
+Test Case '-[VideoGrabTests.ShortVideoParseTests testLongID]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.ShortVideoParseTests testUnescapeAndWatermark]' started.
-Test Case '-[VideoGrabTests.ShortVideoParseTests testUnescapeAndWatermark]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.ShortVideoParseTests testUnescapeAndWatermark]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.ShortVideoParseTests testXhs]' started.
 Test Case '-[VideoGrabTests.ShortVideoParseTests testXhs]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.ShortVideoParseTests testXhsNoVideo]' started.
 Test Case '-[VideoGrabTests.ShortVideoParseTests testXhsNoVideo]' passed (0.000 seconds).
-Test Suite 'ShortVideoParseTests' passed at 2026-12-25 18:22:56.325.
-	 Executed 9 tests, with 0 failures (0 unexpected) in 0.705 (0.711) seconds
-Test Suite 'SiteRulesTests' started at 2026-12-25 18:22:56.325.
+Test Suite 'ShortVideoParseTests' passed at 2026-12-26 04:30:14.188.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.009 (0.189) seconds
+Test Suite 'SiteRulesTests' started at 2026-12-26 04:30:14.188.
 Test Case '-[VideoGrabTests.SiteRulesTests testAddRejectsJunkAndDuplicates]' started.
-Test Case '-[VideoGrabTests.SiteRulesTests testAddRejectsJunkAndDuplicates]' passed (0.888 seconds).
+Test Case '-[VideoGrabTests.SiteRulesTests testAddRejectsJunkAndDuplicates]' passed (0.003 seconds).
 Test Case '-[VideoGrabTests.SiteRulesTests testEmptyListCleansNothing]' started.
 Test Case '-[VideoGrabTests.SiteRulesTests testEmptyListCleansNothing]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.SiteRulesTests testHitCoversSubdomainsButNotLookalikes]' started.
-Test Case '-[VideoGrabTests.SiteRulesTests testHitCoversSubdomainsButNotLookalikes]' passed (0.257 seconds).
+Test Case '-[VideoGrabTests.SiteRulesTests testHitCoversSubdomainsButNotLookalikes]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.SiteRulesTests testJsListEscapesAndJoins]' started.
-Test Case '-[VideoGrabTests.SiteRulesTests testJsListEscapesAndJoins]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.SiteRulesTests testJsListEscapesAndJoins]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.SiteRulesTests testNormalizeStripsSchemePathPortAndMobilePrefix]' started.
 Test Case '-[VideoGrabTests.SiteRulesTests testNormalizeStripsSchemePathPortAndMobilePrefix]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.SiteRulesTests testRemoveAndForgetAll]' started.
-Test Case '-[VideoGrabTests.SiteRulesTests testRemoveAndForgetAll]' passed (0.004 seconds).
-Test Suite 'SiteRulesTests' passed at 2026-12-25 18:22:58.199.
-	 Executed 6 tests, with 0 failures (0 unexpected) in 1.150 (1.874) seconds
-Test Suite 'UILayoutTests' started at 2026-12-25 18:22:58.199.
+Test Case '-[VideoGrabTests.SiteRulesTests testRemoveAndForgetAll]' passed (0.001 seconds).
+Test Suite 'SiteRulesTests' passed at 2026-12-26 04:30:14.250.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.007 (0.062) seconds
+Test Suite 'UILayoutTests' started at 2026-12-26 04:30:14.317.
 Test Case '-[VideoGrabTests.UILayoutTests testDefaultsAreClean]' started.
 Test Case '-[VideoGrabTests.UILayoutTests testDefaultsAreClean]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.UILayoutTests testEveryKeyHasLabel]' started.
-Test Case '-[VideoGrabTests.UILayoutTests testEveryKeyHasLabel]' passed (0.000 seconds).
+Test Case '-[VideoGrabTests.UILayoutTests testEveryKeyHasLabel]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.UILayoutTests testMoveBackwardLandsOnTargetPosition]' started.
-Test Case '-[VideoGrabTests.UILayoutTests testMoveBackwardLandsOnTargetPosition]' passed (0.078 seconds).
+Test Case '-[VideoGrabTests.UILayoutTests testMoveBackwardLandsOnTargetPosition]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.UILayoutTests testMoveForwardLandsOnTargetPosition]' started.
-Test Case '-[VideoGrabTests.UILayoutTests testMoveForwardLandsOnTargetPosition]' passed (0.003 seconds).
+Test Case '-[VideoGrabTests.UILayoutTests testMoveForwardLandsOnTargetPosition]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.UILayoutTests testMoveIsNoopForSameKey]' started.
-Test Case '-[VideoGrabTests.UILayoutTests testMoveIsNoopForSameKey]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.UILayoutTests testMoveIsNoopForSameKey]' passed (0.051 seconds).
 Test Case '-[VideoGrabTests.UILayoutTests testMoveToFirstAndLast]' started.
-Test Case '-[VideoGrabTests.UILayoutTests testMoveToFirstAndLast]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.UILayoutTests testMoveToFirstAndLast]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.UILayoutTests testMoveWithUnknownKeyStillReturnsLegalOrder]' started.
 Test Case '-[VideoGrabTests.UILayoutTests testMoveWithUnknownKeyStillReturnsLegalOrder]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.UILayoutTests testParseRepairsDirtyData]' started.
-Test Case '-[VideoGrabTests.UILayoutTests testParseRepairsDirtyData]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.UILayoutTests testParseRepairsDirtyData]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.UILayoutTests testRepeatedMovesNeverLoseOrDuplicateItems]' started.
 Test Case '-[VideoGrabTests.UILayoutTests testRepeatedMovesNeverLoseOrDuplicateItems]' passed (0.002 seconds).
-Test Suite 'UILayoutTests' passed at 2026-12-25 18:23:00.070.
-	 Executed 9 tests, with 0 failures (0 unexpected) in 0.089 (1.871) seconds
-Test Suite 'UserScriptTests' started at 2026-12-25 18:23:00.070.
+Test Suite 'UILayoutTests' passed at 2026-12-26 04:30:14.378.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.059 (0.062) seconds
+Test Suite 'UserScriptTests' started at 2026-12-26 04:30:14.379.
 Test Case '-[VideoGrabTests.UserScriptTests testGlob]' started.
-Test Case '-[VideoGrabTests.UserScriptTests testGlob]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.UserScriptTests testGlob]' passed (0.006 seconds).
 Test Case '-[VideoGrabTests.UserScriptTests testLooksValid]' started.
-Test Case '-[VideoGrabTests.UserScriptTests testLooksValid]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.UserScriptTests testLooksValid]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.UserScriptTests testMatchEverywhere]' started.
-Test Case '-[VideoGrabTests.UserScriptTests testMatchEverywhere]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.UserScriptTests testMatchEverywhere]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.UserScriptTests testMatchHostExactDoesNotCoverSubdomain]' started.
-Test Case '-[VideoGrabTests.UserScriptTests testMatchHostExactDoesNotCoverSubdomain]' passed (0.001 seconds).
+Test Case '-[VideoGrabTests.UserScriptTests testMatchHostExactDoesNotCoverSubdomain]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.UserScriptTests testMatchIsCaseInsensitiveOnHostAndScheme]' started.
-Test Case '-[VideoGrabTests.UserScriptTests testMatchIsCaseInsensitiveOnHostAndScheme]' passed (0.006 seconds).
+Test Case '-[VideoGrabTests.UserScriptTests testMatchIsCaseInsensitiveOnHostAndScheme]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.UserScriptTests testMatchPathAndQuery]' started.
-Test Case '-[VideoGrabTests.UserScriptTests testMatchPathAndQuery]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.UserScriptTests testMatchPathAndQuery]' passed (0.039 seconds).
 Test Case '-[VideoGrabTests.UserScriptTests testMatchSchemeMustAgree]' started.
-Test Case '-[VideoGrabTests.UserScriptTests testMatchSchemeMustAgree]' passed (1.375 seconds).
+Test Case '-[VideoGrabTests.UserScriptTests testMatchSchemeMustAgree]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.UserScriptTests testMatchWildcardHostCoversSelfAndSubdomain]' started.
-Test Case '-[VideoGrabTests.UserScriptTests testMatchWildcardHostCoversSelfAndSubdomain]' passed (0.000 seconds).
+Test Case '-[VideoGrabTests.UserScriptTests testMatchWildcardHostCoversSelfAndSubdomain]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.UserScriptTests testParseAllowsMultipleMatchesAndMissingName]' started.
-Test Case '-[VideoGrabTests.UserScriptTests testParseAllowsMultipleMatchesAndMissingName]' passed (0.000 seconds).
+Test Case '-[VideoGrabTests.UserScriptTests testParseAllowsMultipleMatchesAndMissingName]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.UserScriptTests testParseStandardHeader]' started.
-Test Case '-[VideoGrabTests.UserScriptTests testParseStandardHeader]' passed (0.000 seconds).
+Test Case '-[VideoGrabTests.UserScriptTests testParseStandardHeader]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.UserScriptTests testParseStopsAtRealCode]' started.
-Test Case '-[VideoGrabTests.UserScriptTests testParseStopsAtRealCode]' passed (0.000 seconds).
+Test Case '-[VideoGrabTests.UserScriptTests testParseStopsAtRealCode]' passed (0.001 seconds).
 Test Case '-[VideoGrabTests.UserScriptTests testParseToleratesCrlfBomAndCase]' started.
-Test Case '-[VideoGrabTests.UserScriptTests testParseToleratesCrlfBomAndCase]' passed (0.002 seconds).
+Test Case '-[VideoGrabTests.UserScriptTests testParseToleratesCrlfBomAndCase]' passed (0.000 seconds).
 Test Case '-[VideoGrabTests.UserScriptTests testScopeText]' started.
-Test Case '-[VideoGrabTests.UserScriptTests testScopeText]' passed (0.001 seconds).
-Test Suite 'UserScriptTests' passed at 2026-12-25 18:23:02.817.
-	 Executed 13 tests, with 0 failures (0 unexpected) in 1.390 (2.747) seconds
-Test Suite 'VideoGrabTests.xctest' passed at 2026-12-25 18:23:02.818.
-	 Executed 145 tests, with 0 failures (0 unexpected) in 3.860 (8.041) seconds
-Test Suite 'All tests' passed at 2026-12-25 18:23:02.819.
-	 Executed 145 tests, with 0 failures (0 unexpected) in 3.860 (8.042) seconds
-2026-12-25 18:23:17.389 xcodebuild[1510:7020] [MT] IDETestOperationsObserverDebug: 83.174 elapsed -- Testing started completed.
-2026-12-25 18:23:17.389 xcodebuild[1510:7020] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-25 18:23:17.389 xcodebuild[1510:7020] [MT] IDETestOperationsObserverDebug: 83.174 sec, +83.174 sec -- end
+Test Case '-[VideoGrabTests.UserScriptTests testScopeText]' passed (0.000 seconds).
+Test Suite 'UserScriptTests' passed at 2026-12-26 04:30:14.469.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.052 (0.090) seconds
+Test Suite 'VideoGrabTests.xctest' passed at 2026-12-26 04:30:14.469.
+	 Executed 145 tests, with 0 failures (0 unexpected) in 0.783 (2.517) seconds
+Test Suite 'All tests' passed at 2026-12-26 04:30:14.469.
+	 Executed 145 tests, with 0 failures (0 unexpected) in 0.783 (2.518) seconds
+2026-12-26 04:30:15.468 xcodebuild[1621:7530] [MT] IDETestOperationsObserverDebug: 60.564 elapsed -- Testing started completed.
+2026-12-26 04:30:15.468 xcodebuild[1621:7530] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 04:30:15.468 xcodebuild[1621:7530] [MT] IDETestOperationsObserverDebug: 60.564 sec, +60.564 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Logs/Test/Test-VideoGrabTests-2026.12.25_18-21-33-+0000.xcresult
+	/Users/runner/Library/Developer/Xcode/DerivedData/VideoGrab-apyjmrbyvprejyfgqmbsqwylcjlo/Logs/Test/Test-VideoGrabTests-2026.12.26_04-28-50-+0000.xcresult
 
 ** TEST SUCCEEDED **
 
 Testing started
 Command line invocation:
-    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild -project VideoGrab.xcodeproj -scheme VideoGrab -sdk iphoneos -configuration Release -derivedDataPath build MARKETING_VERSION=1.0.278 CURRENT_PROJECT_VERSION=278 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= CODE_SIGN_ENTITLEMENTS= build
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild -project VideoGrab.xcodeproj -scheme VideoGrab -sdk iphoneos -configuration Release -derivedDataPath build MARKETING_VERSION=1.0.279 CURRENT_PROJECT_VERSION=279 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= CODE_SIGN_ENTITLEMENTS= build
 
 Build settings from command line:
     CODE_SIGN_ENTITLEMENTS = 
     CODE_SIGN_IDENTITY = 
     CODE_SIGNING_ALLOWED = NO
     CODE_SIGNING_REQUIRED = NO
-    CURRENT_PROJECT_VERSION = 278
-    MARKETING_VERSION = 1.0.278
+    CURRENT_PROJECT_VERSION = 279
+    MARKETING_VERSION = 1.0.279
     SDKROOT = iphoneos18.5
 
 --- xcodebuild: WARNING: Using the first of multiple matching destinations:
 { platform:iOS, id:dvtdevice-DVTiPhonePlaceholder-iphoneos:placeholder, name:Any iOS Device }
-{ platform:macOS, arch:arm64, variant:Designed for [iPad,iPhone], id:7d948097408257dd1cbbd5792b9f3cb87df5dab4, name:My Mac }
+{ platform:macOS, arch:arm64, variant:Designed for [iPad,iPhone], id:1ae48b7e402d79fd8f7b246cf80d98cc664a8ce6, name:My Mac }
 { platform:iOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-iphonesimulator:placeholder, name:Any iOS Simulator Device }
 note: Using codesigning identity override: 
 ComputePackagePrebuildTargetDependencyGraph
@@ -1483,9 +1485,9 @@ GatherProvisioningInputs
 
 CreateBuildDescription
 
-ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -x objective-c -c /dev/null
-
 ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -x objective-c -c /dev/null
 
 ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/VideoGrabber66/VideoGrabber66/app/Assets.xcassets
 
@@ -1497,8 +1499,8 @@ ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/X
 
 ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -x c -c /dev/null
 
-Build description signature: 9372ef563280319ce96b4e05be91e2fd
-Build description path: /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/XCBuildData/9372ef563280319ce96b4e05be91e2fd.xcbuilddata
+Build description signature: 9f4fdea480640987b6b81a1d63e417db
+Build description path: /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/XCBuildData/9f4fdea480640987b6b81a1d63e417db.xcbuilddata
 ClangStatCache /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk /Users/runner/work/VideoGrabber66/VideoGrabber66/build/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrab.xcodeproj
     /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -o /Users/runner/work/VideoGrabber66/VideoGrabber66/build/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache
@@ -1511,13 +1513,13 @@ CreateBuildDirectory /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Buil
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrab.xcodeproj
     builtin-create-build-directory /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex
 
-WriteAuxiliaryFile /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab-2e91a3cc58ae150ef7bd13b9cb139139-VFS-iphoneos/all-product-headers.yaml
-    cd /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrab.xcodeproj
-    write-file /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab-2e91a3cc58ae150ef7bd13b9cb139139-VFS-iphoneos/all-product-headers.yaml
-
 CreateBuildDirectory /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Products/Release-iphoneos
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrab.xcodeproj
     builtin-create-build-directory /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Products/Release-iphoneos
+
+WriteAuxiliaryFile /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab-2e91a3cc58ae150ef7bd13b9cb139139-VFS-iphoneos/all-product-headers.yaml
+    cd /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrab.xcodeproj
+    write-file /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab-2e91a3cc58ae150ef7bd13b9cb139139-VFS-iphoneos/all-product-headers.yaml
 
 CreateBuildDirectory /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66/VideoGrab.xcodeproj
@@ -1846,9 +1848,9 @@ import AVFoundation
 LinkAssetCatalog /Users/runner/work/VideoGrabber66/VideoGrabber66/app/Assets.xcassets (in target 'VideoGrab' from project 'VideoGrab')
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     builtin-linkAssetCatalog --thinned /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Products/Release-iphoneos/VideoGrab.app --plist-output /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab.build/assetcatalog_generated_info.plist
-note: Emplaced /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Products/Release-iphoneos/VideoGrab.app/AppIcon60x60@2x.png (in target 'VideoGrab' from project 'VideoGrab')
 note: Emplaced /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Products/Release-iphoneos/VideoGrab.app/AppIcon76x76@2x~ipad.png (in target 'VideoGrab' from project 'VideoGrab')
 note: Emplaced /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Products/Release-iphoneos/VideoGrab.app/Assets.car (in target 'VideoGrab' from project 'VideoGrab')
+note: Emplaced /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Products/Release-iphoneos/VideoGrab.app/AppIcon60x60@2x.png (in target 'VideoGrab' from project 'VideoGrab')
 
 ProcessInfoPlistFile /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Products/Release-iphoneos/VideoGrab.app/Info.plist /Users/runner/work/VideoGrabber66/VideoGrabber66/app/Info.plist (in target 'VideoGrab' from project 'VideoGrab')
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
@@ -1891,13 +1893,13 @@ PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/In
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_fenv-1ONVCCJMM6QCMDGX6YZH7VJMY.scan
 
-PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_iso646-46RPKZUCZZ7NWZ9X0FI7P3NO7.scan
-    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
-    builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_iso646-46RPKZUCZZ7NWZ9X0FI7P3NO7.scan
-
 PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdarg-1Z14DL5XX3XF8STIQSX417GCT.scan
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdarg-1Z14DL5XX3XF8STIQSX417GCT.scan
+
+PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_iso646-46RPKZUCZZ7NWZ9X0FI7P3NO7.scan
+    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
+    builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_iso646-46RPKZUCZZ7NWZ9X0FI7P3NO7.scan
 
 PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdbool-6BK6MSKAMNYDVC8PP53ODPXK6.scan
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
@@ -1915,6 +1917,10 @@ PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/In
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/TargetConditionals-57TR1FDNOTDQ884T4A4EAMQX.scan
 
+PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_float-B2FO1RQSQED32U3G1QOYNSA5C.scan
+    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
+    builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_float-B2FO1RQSQED32U3G1QOYNSA5C.scan
+
 PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stddef-9OJRHCPXPHWX2KK87C4MC3GGK.scan
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stddef-9OJRHCPXPHWX2KK87C4MC3GGK.scan
@@ -1926,10 +1932,6 @@ PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/In
 PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_availability_internal-7SNSFM44O0PWV5NMVFBAR6MDU.scan
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_availability_internal-7SNSFM44O0PWV5NMVFBAR6MDU.scan
-
-PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_float-B2FO1RQSQED32U3G1QOYNSA5C.scan
-    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
-    builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_float-B2FO1RQSQED32U3G1QOYNSA5C.scan
 
 PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_availability-CGK6CK3NY687OL3HB54F58MBL.scan
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
@@ -1983,13 +1985,13 @@ PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/In
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/xlocale-4PP1SEHSYTHW376WEM8NCEXKC.scan
 
-PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/mach-6UFQAJ42YXHW6KD08XSFEGVZE.scan
-    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
-    builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/mach-6UFQAJ42YXHW6KD08XSFEGVZE.scan
-
 PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdint-7EXHVKTJ7VZPWLMPSSBS6P2AN.scan
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdint-7EXHVKTJ7VZPWLMPSSBS6P2AN.scan
+
+PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/mach-6UFQAJ42YXHW6KD08XSFEGVZE.scan
+    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
+    builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/mach-6UFQAJ42YXHW6KD08XSFEGVZE.scan
 
 PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_assert-A010PT7KLRAVXFZJPRXH75PVB.scan
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
@@ -1999,13 +2001,13 @@ PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/In
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/runetype-E0WEJR8NUJK5PW8JUHGA4HVCX.scan
 
-PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_setjmp-6KBF6LVK5IZ3NIEMDWG25STDD.scan
-    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
-    builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_setjmp-6KBF6LVK5IZ3NIEMDWG25STDD.scan
-
 PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_inttypes-B8GLMHE86NPX48SM6VSEZBBI6.scan
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_inttypes-B8GLMHE86NPX48SM6VSEZBBI6.scan
+
+PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_setjmp-6KBF6LVK5IZ3NIEMDWG25STDD.scan
+    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
+    builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_setjmp-6KBF6LVK5IZ3NIEMDWG25STDD.scan
 
 PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_limits-50123J40SHERN0GXF9CSI147U.scan
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
@@ -2015,29 +2017,33 @@ PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/In
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_ctype-2YAOETLZB9GK13T09ETQ5U8RJ.scan
 
-PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdatomic-9NHTH9YG2Z6B1LAOE3HBGV5SX.scan
-    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
-    builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdatomic-9NHTH9YG2Z6B1LAOE3HBGV5SX.scan
-
 PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_inttypes-BHNZT9GI3E23B53U7225SWUDM.scan
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_inttypes-BHNZT9GI3E23B53U7225SWUDM.scan
 
-PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_limits-636DKZLE9MJ9IMSDC8XE8R5HN.scan
+PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdatomic-9NHTH9YG2Z6B1LAOE3HBGV5SX.scan
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
-    builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_limits-636DKZLE9MJ9IMSDC8XE8R5HN.scan
+    builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdatomic-9NHTH9YG2Z6B1LAOE3HBGV5SX.scan
 
 PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_strings-5DXF1GUS5QW1K9W0A8X99TEOI.scan
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_strings-5DXF1GUS5QW1K9W0A8X99TEOI.scan
 
+PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_useconds_t-4YYVS3TWJ0J4L9KRF6N65NRN0.scan
+    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
+    builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_useconds_t-4YYVS3TWJ0J4L9KRF6N65NRN0.scan
+
 PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/__wctype-CK91GSZ20JHVOBCYDZIC2QP4O.scan
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/__wctype-CK91GSZ20JHVOBCYDZIC2QP4O.scan
 
-PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_useconds_t-4YYVS3TWJ0J4L9KRF6N65NRN0.scan
+PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_limits-636DKZLE9MJ9IMSDC8XE8R5HN.scan
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
-    builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_useconds_t-4YYVS3TWJ0J4L9KRF6N65NRN0.scan
+    builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_limits-636DKZLE9MJ9IMSDC8XE8R5HN.scan
+
+PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_types-AXLRZQ13DDUMCAGIXI55HKEJC.scan
+    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
+    builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_types-AXLRZQ13DDUMCAGIXI55HKEJC.scan
 
 PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_complex-3449RYMAW82JOJH7YP77I20OL.scan
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
@@ -2046,14 +2052,6 @@ PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/In
 PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_wctype-9BXDL1OAROE31GRQ3P2DKR6XH.scan
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_wctype-9BXDL1OAROE31GRQ3P2DKR6XH.scan
-
-PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_types-AXLRZQ13DDUMCAGIXI55HKEJC.scan
-    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
-    builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_types-AXLRZQ13DDUMCAGIXI55HKEJC.scan
-
-PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_tgmath-2J217T9QVHZAQWGIY5CC64DNN.scan
-    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
-    builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_tgmath-2J217T9QVHZAQWGIY5CC64DNN.scan
 
 PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_stdio-4U47T70YH8AOCZ44MPI6PYAX1.scan
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
@@ -2067,9 +2065,9 @@ PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/In
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_string-372QZ44AUC6LCKA30NNLP0YPL.scan
 
-PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_tgmath-3YQNL3PRISVHTLDV0O0ETT8TS.scan
+PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_tgmath-2J217T9QVHZAQWGIY5CC64DNN.scan
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
-    builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_tgmath-3YQNL3PRISVHTLDV0O0ETT8TS.scan
+    builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_tgmath-2J217T9QVHZAQWGIY5CC64DNN.scan
 
 PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_resource-CJ9IB24Z9P4FJN2U6M0V3VVRH.scan
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
@@ -2083,10 +2081,6 @@ PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/In
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/nl_types-9N6G3ORNNY64RJTAQEBP5VFQP.scan
 
-PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_wait-744L40HYVI7H1NGCJPQ5NCD45.scan
-    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
-    builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_wait-744L40HYVI7H1NGCJPQ5NCD45.scan
-
 PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/gethostuuid-3OT6G40YIU2T4YAKHZ4OMPBPC.scan
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/gethostuuid-3OT6G40YIU2T4YAKHZ4OMPBPC.scan
@@ -2095,17 +2089,25 @@ PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/In
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_wchar-5ZGCNLKUDAWIJR9P9IIPII32Y.scan
 
+PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_wait-744L40HYVI7H1NGCJPQ5NCD45.scan
+    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
+    builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_wait-744L40HYVI7H1NGCJPQ5NCD45.scan
+
+PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_tgmath-3YQNL3PRISVHTLDV0O0ETT8TS.scan
+    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
+    builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_tgmath-3YQNL3PRISVHTLDV0O0ETT8TS.scan
+
 PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_select-60U569Y55HFZR1A3DL5BL893D.scan
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/sys_select-60U569Y55HFZR1A3DL5BL893D.scan
 
-PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_stdlib-5Y629LRGES04B0A1R53WW01VU.scan
-    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
-    builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_stdlib-5Y629LRGES04B0A1R53WW01VU.scan
-
 PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/pthread-CMYALKDULQ589K9TQ9803B60O.scan
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/pthread-CMYALKDULQ589K9TQ9803B60O.scan
+
+PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_stdlib-5Y629LRGES04B0A1R53WW01VU.scan
+    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
+    builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_stdlib-5Y629LRGES04B0A1R53WW01VU.scan
 
 PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/unistd-2USSYS16G1EUPRJHIW8I0OYPS.scan
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
@@ -2131,21 +2133,21 @@ PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/In
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/Dispatch-790DMZGVH80BXKC4MKWBS0HPM.scan
 
-PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/XPC-11ZH3PNATKAO4LM9O4VHU1M8X.scan
-    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
-    builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/XPC-11ZH3PNATKAO4LM9O4VHU1M8X.scan
-
 PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreFoundation-CU5CCNQQQ06OFHQLN0BLUI7QV.scan
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreFoundation-CU5CCNQQQ06OFHQLN0BLUI7QV.scan
 
-PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/CFNetwork-6850WIBTEQN3NG7ZDBLVIP2W8.scan
+PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/XPC-11ZH3PNATKAO4LM9O4VHU1M8X.scan
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
-    builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/CFNetwork-6850WIBTEQN3NG7ZDBLVIP2W8.scan
+    builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/XPC-11ZH3PNATKAO4LM9O4VHU1M8X.scan
 
 PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/Security-7Q8R2SH42EYBT5VB8ZU1NYRKM.scan
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/Security-7Q8R2SH42EYBT5VB8ZU1NYRKM.scan
+
+PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/CFNetwork-6850WIBTEQN3NG7ZDBLVIP2W8.scan
+    cd /Users/runner/work/VideoGrabber66/VideoGrabber66
+    builtin-precompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/CFNetwork-6850WIBTEQN3NG7ZDBLVIP2W8.scan
 
 PrecompileModule /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/Foundation-D2NHWLQJ8068ZI3QWL5HAMCGK.scan
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
@@ -2185,8 +2187,8 @@ Ignoring --strip-bitcode because --sign was not passed
 ExtractAppIntentsMetadata (in target 'VideoGrab' from project 'VideoGrab')
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name VideoGrab --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 15.0 --bundle-identifier com.videograb.app --output /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Products/Release-iphoneos/VideoGrab.app --target-triple arm64-apple-ios15.0 --binary-file /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Products/Release-iphoneos/VideoGrab.app/VideoGrab --dependency-file /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab.build/Objects-normal/arm64/VideoGrab_dependency_info.dat --stringsdata-file /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab.build/Objects-normal/arm64/VideoGrab.SwiftFileList --metadata-file-list /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab.build/VideoGrab.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab.build/VideoGrab.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab.build/Objects-normal/arm64/VideoGrab.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
-2026-12-25 18:25:27.836 appintentsmetadataprocessor[8190:28251] Starting appintentsmetadataprocessor export
-2026-12-25 18:25:27.860 appintentsmetadataprocessor[8190:28251] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-12-26 04:32:28.722 appintentsmetadataprocessor[7216:24652] Starting appintentsmetadataprocessor export
+2026-12-26 04:32:28.732 appintentsmetadataprocessor[7216:24652] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 
 GenerateDSYMFile /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Products/Release-iphoneos/VideoGrab.app.dSYM /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Products/Release-iphoneos/VideoGrab.app/VideoGrab (in target 'VideoGrab' from project 'VideoGrab')
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
@@ -2195,8 +2197,8 @@ GenerateDSYMFile /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Pr
 AppIntentsSSUTraining (in target 'VideoGrab' from project 'VideoGrab')
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
     /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Products/Release-iphoneos/VideoGrab.app/Info.plist --temp-dir-path /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab.build/ssu --bundle-id com.videograb.app --product-path /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Products/Release-iphoneos/VideoGrab.app --extracted-metadata-path /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Products/Release-iphoneos/VideoGrab.app/Metadata.appintents --metadata-file-list /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Intermediates.noindex/VideoGrab.build/Release-iphoneos/VideoGrab.build/VideoGrab.DependencyMetadataFileList --archive-ssu-assets
-2026-12-25 18:25:27.894 appintentsnltrainingprocessor[8194:28270] Parsing options for appintentsnltrainingprocessor
-2026-12-25 18:25:27.895 appintentsnltrainingprocessor[8194:28270] No AppShortcuts found - Skipping.
+2026-12-26 04:32:28.791 appintentsnltrainingprocessor[7218:24656] Parsing options for appintentsnltrainingprocessor
+2026-12-26 04:32:28.793 appintentsnltrainingprocessor[7218:24656] No AppShortcuts found - Skipping.
 
 RegisterExecutionPolicyException /Users/runner/work/VideoGrabber66/VideoGrabber66/build/Build/Products/Release-iphoneos/VideoGrab.app (in target 'VideoGrab' from project 'VideoGrab')
     cd /Users/runner/work/VideoGrabber66/VideoGrabber66
@@ -2216,10 +2218,10 @@ note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEV
 
 xcodebuild exit code: 0
 === .app 里的松散图标 ===
--rw-r--r--  1 runner  staff  3971 Dec 25 18:25 build/Build/Products/Release-iphoneos/VideoGrab.app/AppIcon60x60@2x.png
--rw-r--r--  1 runner  staff  5771 Dec 25 18:25 build/Build/Products/Release-iphoneos/VideoGrab.app/AppIcon60x60@3x.png
--rw-r--r--  1 runner  staff  4796 Dec 25 18:25 build/Build/Products/Release-iphoneos/VideoGrab.app/AppIcon76x76@2x~ipad.png
--rw-r--r--  1 runner  staff  2471 Dec 25 18:25 build/Build/Products/Release-iphoneos/VideoGrab.app/AppIcon76x76~ipad.png
+-rw-r--r--  1 runner  staff  3971 Dec 26 04:32 build/Build/Products/Release-iphoneos/VideoGrab.app/AppIcon60x60@2x.png
+-rw-r--r--  1 runner  staff  5771 Dec 26 04:32 build/Build/Products/Release-iphoneos/VideoGrab.app/AppIcon60x60@3x.png
+-rw-r--r--  1 runner  staff  4796 Dec 26 04:32 build/Build/Products/Release-iphoneos/VideoGrab.app/AppIcon76x76@2x~ipad.png
+-rw-r--r--  1 runner  staff  2471 Dec 26 04:32 build/Build/Products/Release-iphoneos/VideoGrab.app/AppIcon76x76~ipad.png
 === signing: build/Build/Products/Release-iphoneos/VideoGrab.app ===
 ldid 路径: /opt/homebrew/bin/ldid
 ldid: OK
@@ -2229,7 +2231,7 @@ codesign: OK
 1
       cmd LC_CODE_SIGNATURE
   cmdsize 16
-  dataoff 35505472
+  dataoff 35507824
 found app: build/Build/Products/Release-iphoneos/VideoGrab.app
 --- Payload 结构 ---
 out/Payload
@@ -2247,4 +2249,4 @@ out/Payload/VideoGrab.app/Info.plist
 out/Payload/VideoGrab.app/VideoGrab
 out/Payload/VideoGrab.app/PkgInfo
 out/Payload/VideoGrab.app/AppIcon76x76~ipad.png
--rw-r--r--  1 runner  staff  15277579 Dec 25 18:25 ../VideoGrab-unsigned.ipa
+-rw-r--r--  1 runner  staff  15282913 Dec 26 04:32 ../VideoGrab-unsigned.ipa
