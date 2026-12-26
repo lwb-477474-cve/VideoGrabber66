@@ -993,7 +993,10 @@ private struct PlayerVC: UIViewControllerRepresentable {
         private var dragReported = false
         private weak var playerView: UIView?
         private weak var controlsView: UIView?
-        private var watch: Task<Void, Never>?
+        /// ★ v1.0.281：轮询改用 CADisplayLink —— 跟着屏幕刷新（16PM 是 120Hz，8.3ms 一帧）。
+        ///   原来用 Task.sleep(16ms)：120Hz 上系统动画每 8.3ms 走一帧，我们 ~16-20ms 才采样一次
+        ///   → 两边节奏对不齐，看起来就是"我们的淡入淡出跟系统按钮有点不一样"（用户实测反馈）。
+        private var chromeLink: CADisplayLink?
 
         // ══ ★★ v1.0.280：「横竖屏 / 全屏」按钮搬进 UIKit（与系统按钮同一坐标系）══
         //
@@ -1002,13 +1005,19 @@ private struct PlayerVC: UIViewControllerRepresentable {
         //      量的：竖屏距右 113/距下 53、横屏屏幕 x=158/y=47）。屏幕变大、iOS 26 又改了系统
         //      控件布局 → 横屏和小窗贴在一起、竖屏挤在进度条上方。
         //      → 现在不写死：现场扫出系统按钮的**真实 frame**，按它们的位置摆。
-        //        用户指定：**竖屏放左上角**（那排系统图标 ✕/小窗/隔空播放 的最右边、同间距）；
-        //                    **横屏放右下角**（右下那组系统按钮的左边、同一行）。
         //   ② 不同步：旧版只找一次类名含 Controls 的容器、读它的透明度；iOS 26 控制条重做后
         //      那个容器要么不是渐变的层、要么被重建 → 读数失效 → 退回自己定时的兜底 → 不跟系统同步。
-        //      → 现在不靠类名：直接扫**系统按钮本身**（小的、方形-ish、可交互的视图），每 16ms 把
-        //        它们「沿父链把呈现层透明度乘起来」的真实显示程度取最大 → 原样赋给我们的按钮。
-        //        系统按钮淡入到几成，我们就到几成（同一帧）。
+        //      → 现在不靠类名：直接扫**系统按钮本身**（小的、方形-ish、可交互的视图），把
+        //        它们「沿父链把呈现层透明度乘起来」的真实显示程度 → 原样赋给我们的按钮。
+        //
+        // ★★ v1.0.281（v1.0.280 实机反馈后的第二轮）：
+        //   · 横屏位置：用户实测放右下角不合理 → **横屏也放左上角**（跟竖屏同一排系统图标后面）。
+        //   · 淡入淡出"跟其他按钮效果有点区别" → 两处改动：
+        //       a) 采样从 Task.sleep(16ms) 改 **CADisplayLink 跟屏幕刷新**（16PM 是 120Hz，8.3ms 一帧；
+        //          每帧采样赋值，节奏才跟得上系统动画，不再 stair-stepping / 慢半拍）。
+        //       b) 透明度只跟**左上角那排邻居**（✕/小窗/隔空播放…）—— 不再取全屏所有按钮的最大值：
+        //          不同区域（中间播放键、底部条）淡入淡出的时刻不一定完全一致，取最大值会让我们的
+        //          按钮比身边的邻居早亮或晚灭 → 看起来"效果不一样"。
         //   （用户明确要求：播放器外观保持 iOS 16 风格，不升级 SDK —— 这里只管摆位和同步。）
         private var rotateButton: UIButton?
         /// 扫出来的系统控制按钮（用来算位置 + 算同步透明度）
@@ -1020,16 +1029,14 @@ private struct PlayerVC: UIViewControllerRepresentable {
         func startWatchingSystemControls(_ view: UIView) {
             playerView = view
             installRotateButton(in: view)
-            watch?.cancel()
-            watch = Task { @MainActor [weak self] in
-                while !Task.isCancelled {
-                    // 播放器关了就把这条循环断掉（self 是弱引用，不能一直空转）
-                    guard let self else { return }
-                    self.pollSystemControls()
-                    // 16ms 一次（约每秒 60 次，跟屏幕刷新同步）
-                    try? await Task.sleep(nanoseconds: 16_000_000)   // 16ms
-                }
-            }
+            chromeLink?.invalidate()
+            let link = CADisplayLink(target: self, selector: #selector(onChromeTick(_:)))
+            link.add(to: .main, forMode: .common)
+            chromeLink = link
+        }
+
+        @objc private func onChromeTick(_ link: CADisplayLink) {
+            pollSystemControls()
         }
 
         private func installRotateButton(in root: UIView) {
@@ -1067,14 +1074,28 @@ private struct PlayerVC: UIViewControllerRepresentable {
                 lastChromeScan = now
             }
             // 每颗系统按钮此刻的真实透明度（呈现层，沿父链相乘）
-            var visibleRects: [CGRect] = []
-            var chromeAlpha: CGFloat = 0
+            var pairs: [(rect: CGRect, alpha: CGFloat)] = []
             for v in chromeButtons {
-                let a = effectiveAlpha(of: v, root: root)
-                if a > 0.01 {
-                    visibleRects.append(v.convert(v.bounds, to: root))
-                    chromeAlpha = max(chromeAlpha, a)
+                pairs.append((v.convert(v.bounds, to: root), effectiveAlpha(of: v, root: root)))
+            }
+            let visible = Self.dedupeRects(pairs.filter { $0.01 < $0.alpha }.map { $0.rect })
+            // ★ v1.0.281：透明度只跟「左上角那一排」的系统按钮（✕/小窗/隔空播放…）——
+            //   我们的按钮就贴在这排后面。不取全屏所有按钮的最大值：不同区域（中间播放键、
+            //   底部条）淡入淡出的时刻不一定完全一致，取最大值会让我们的按钮比身边的邻居
+            //   早亮或晚灭 → 看起来"效果不一样"。
+            let cluster = Self.topLeftCluster(visible, W: root.bounds.width, H: root.bounds.height)
+            func alphaAt(_ r: CGRect) -> CGFloat {
+                var m: CGFloat = 0
+                for p in pairs where abs(p.rect.midX - r.midX) < 14 && abs(p.rect.midY - r.midY) < 14 {
+                    m = max(m, p.alpha)
                 }
+                return m
+            }
+            var chromeAlpha: CGFloat = 0
+            if cluster.isEmpty {
+                for p in pairs { chromeAlpha = max(chromeAlpha, p.alpha) }
+            } else {
+                for r in cluster { chromeAlpha = max(chromeAlpha, alphaAt(r)) }
             }
             // 兜底（一颗系统按钮都没扫到）：退回老的「找 Controls 容器读透明度」
             if chromeButtons.isEmpty {
@@ -1086,7 +1107,7 @@ private struct PlayerVC: UIViewControllerRepresentable {
             }
             controlsAlpha = chromeAlpha      // 供「底部时间轴让给系统」判断用
             updateRotateButton(root: root, wide: root.bounds.width > root.bounds.height,
-                               visibleRects: visibleRects, chromeAlpha: chromeAlpha)
+                               cluster: cluster, chromeAlpha: chromeAlpha)
         }
 
         /// 扫系统控制按钮：小的、方形-ish、可交互（或 UIControl）的视图。
@@ -1138,6 +1159,13 @@ private struct PlayerVC: UIViewControllerRepresentable {
             return out
         }
 
+        /// ★ v1.0.281：左上角那一排系统按钮（✕ / 小窗 / 隔空播放…）—— 竖屏、横屏都用这排
+        /// 来定位（用户要求：横屏也放左上角，不放右下角了），透明度也跟着这排走。
+        private static func topLeftCluster(_ rects: [CGRect], W: CGFloat, H: CGFloat) -> [CGRect] {
+            rects.filter { $0.midX < W * 0.5 && $0.midY < H * 0.25 }
+                 .sorted { $0.midX < $1.midX }
+        }
+
         /// 一排按钮（已按 x 排序）的典型中心距；只有一个/没有时用 52（系统按钮常见间距）。
         private static func centerGap(_ sorted: [CGRect]) -> CGFloat {
             guard sorted.count >= 2 else { return 52 }
@@ -1148,10 +1176,11 @@ private struct PlayerVC: UIViewControllerRepresentable {
         }
 
         /// 更新按钮位置 + 显隐。
-        /// 位置：竖屏 = 左上角那排系统图标（✕/小窗/隔空播放）的最右边；横屏 = 右下角那组系统按钮的左边。
-        /// 显隐：直接搬系统按钮此刻的真实透明度；拖动/惯性期间强制 0。
+        /// 位置：**竖屏、横屏都放左上角那排系统图标（✕/小窗/隔空播放）的最右边**（v1.0.281 用户要求
+        ///       横屏也挪回左上角；原先横屏放右下角实测位置不合理）。
+        /// 显隐：直接搬左上角这排系统按钮此刻的真实透明度；拖动/惯性期间强制 0。
         private func updateRotateButton(root: UIView, wide: Bool,
-                                        visibleRects: [CGRect], chromeAlpha: CGFloat) {
+                                        cluster: [CGRect], chromeAlpha: CGFloat) {
             guard let btn = rotateButton else { return }
             // 系统重建子视图后可能把我们压在下面 → 保证在最上层（只在不是最后一个时调）
             if btn.superview === root, root.subviews.last !== btn {
@@ -1166,35 +1195,18 @@ private struct PlayerVC: UIViewControllerRepresentable {
                 btn.setImage(UIImage(systemName: name, withConfiguration: cfg), for: .normal)
             }
             // 只在控制条可见时量位置（隐藏时读到的旧 frame 不可信）
-            if chromeAlpha > 0.05, !visibleRects.isEmpty {
+            if chromeAlpha > 0.05, let rightmost = cluster.last {
                 let W = root.bounds.width, H = root.bounds.height
-                let uniq = Self.dedupeRects(visibleRects)
-                var center = btn.center
-                if wide {
-                    // 横屏：右下角那组系统按钮（进度条上方右边那排圆钮）的左边、同一行
-                    let cluster = uniq.filter { $0.midX > W * 0.5 && $0.midY > H * 0.62 }
-                                      .sorted { $0.midX < $1.midX }
-                    if let leftmost = cluster.first {
-                        center = CGPoint(x: leftmost.midX - Self.centerGap(cluster), y: leftmost.midY)
-                    } else {
-                        center = CGPoint(x: W - 113, y: H - 53)     // 兜底（旧常量）
-                    }
-                } else {
-                    // 竖屏：左上角那排系统按钮（✕ / 小窗 / 隔空播放）的最右边、同一行
-                    let cluster = uniq.filter { $0.midX < W * 0.5 && $0.midY < H * 0.25 }
-                                      .sorted { $0.midX < $1.midX }
-                    if let rightmost = cluster.last {
-                        center = CGPoint(x: rightmost.midX + Self.centerGap(cluster), y: rightmost.midY)
-                    } else {
-                        center = CGPoint(x: 158, y: 47)             // 兜底（旧常量）
-                    }
-                }
+                var center = CGPoint(x: rightmost.midX + Self.centerGap(cluster), y: rightmost.midY)
                 let half: CGFloat = 24
                 center.x = min(max(half + 2, center.x), W - half - 2)
                 center.y = min(max(half + 2, center.y), H - half - 2)
                 if btn.center != center { btn.center = center }
+            } else if chromeAlpha > 0.05, btn.center.x < 0 {
+                // 从没量到过系统按钮（按钮还在屏外）→ 给个保守的左上角位置，别让功能消失
+                btn.center = CGPoint(x: 158, y: 47)
             }
-            // 显隐：拖动/惯性期间强制收掉；其余直接搬系统按钮的真实透明度（同一帧）
+            // 显隐：拖动/惯性期间强制收掉；其余直接搬左上角那排系统按钮的真实透明度（同帧）
             let hideByScrub = scrubActive || displayLink != nil
             let want: CGFloat = hideByScrub ? 0 : chromeAlpha
             if abs(btn.alpha - want) > 0.004 { btn.alpha = want }
@@ -1489,8 +1501,8 @@ private struct PlayerVC: UIViewControllerRepresentable {
             resumePending = false
             scrubWantsPlay = false
             // ★ v1.0.280：连我们的按钮一起收掉（兄弟视图，别的不用管）
-            watch?.cancel()
-            watch = nil
+            chromeLink?.invalidate()
+            chromeLink = nil
             rotateButton?.removeFromSuperview()
             rotateButton = nil
             chromeButtons.removeAll()
